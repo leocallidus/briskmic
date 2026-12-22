@@ -463,6 +463,8 @@ html.js .theme-toggle {
   font-size: 16px;
   font-weight: 680;
   line-height: 1.2;
+  text-align: center;
+  white-space: normal;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
@@ -1422,10 +1424,14 @@ html.js .scene-figure[data-run="done"] .scene * {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .android-link {
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  max-width: 100%;
 }
 
 /* Первое подключение */
