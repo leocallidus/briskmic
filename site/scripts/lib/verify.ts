@@ -431,11 +431,19 @@ export function runVerify(options: { production?: boolean } = {}): VerifyResult 
       }
     }
   }
+  const allowedDownloadUrls = new Set(
+    PACKAGE_DEFINITIONS.map((def) => catalog.packages[def.kind])
+      .filter((slot): slot is Extract<PackageSlot, { state: 'ready' }> => slot.state === 'ready')
+      .map((slot) => slot.url),
+  )
+  if (distribution.android.status === 'available' && distribution.android.verified && distribution.android.url) {
+    allowedDownloadUrls.add(distribution.android.url)
+  }
   for (const url of externalDownloadLinks) {
-    const readyUrls = new Set(
-      PACKAGE_DEFINITIONS.map((def) => catalog.packages[def.kind]).filter((slot): slot is Extract<PackageSlot, { state: 'ready' }> => slot.state === 'ready').map((slot) => slot.url),
-    )
-    if (!readyUrls.has(url)) errors.push(`В HTML есть ссылка скачивания, которой нет среди проверенных файлов: ${url}`)
+    if (!allowedDownloadUrls.has(url)) errors.push(`В HTML есть ссылка скачивания, которой нет среди проверенных файлов: ${url}`)
+  }
+  if (catalog.paused && externalDownloadLinks.size > 0) {
+    errors.push('В offline-сборке с приостановленной выдачей есть прямые ссылки на файлы')
   }
   stats.readyPackages = PACKAGE_DEFINITIONS.filter((def) => catalog.packages[def.kind].state === 'ready').length
 
@@ -508,6 +516,15 @@ export function runVerify(options: { production?: boolean } = {}): VerifyResult 
   const androidHtml = readFileSync(resolve(DIST_DIR, 'docs/install/android.html'), 'utf8')
   if (distribution.android.status === 'unavailable' && !/Публичная сборка для Android пока недоступна/.test(androidHtml))
     errors.push('Глава Android не сообщает об отсутствии публичной сборки')
+  if (catalog.paused && distribution.android.url && androidHtml.includes(distribution.android.url)) {
+    errors.push('В offline-книге осталась ссылка на APK при приостановленной выдаче')
+  }
+  if (!catalog.paused && distribution.android.status === 'available') {
+    const androidUrl = distribution.android.url ?? ''
+    const apkName = androidUrl.split('/').pop() ?? ''
+    if (!androidUrl || !androidHtml.includes(androidUrl) || !androidHtml.includes(apkName))
+      errors.push('Глава Android не содержит ссылку на подтверждённый APK из конфигурации')
+  }
 
   // Индекс поиска.
   const searchIndexPath = resolve(DIST_DIR, 'docs/search-index.json')

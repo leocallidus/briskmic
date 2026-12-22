@@ -12,6 +12,9 @@ const hasRelease = current !== null
 const anyReady = hasAnyReadyPackage(catalog)
 const androidAvailable = distribution.android.status === 'available' && distribution.android.verified
 const version = current?.version ?? null
+const androidForDisplay = catalog.paused
+  ? { ...distribution.android, status: 'unavailable' as const, url: null, source: null, verified: false }
+  : distribution.android
 ---
 
 <section class="section" id="download" aria-labelledby="download-title">
@@ -92,7 +95,7 @@ const version = current?.version ?? null
       ))}
     </div>
 
-    <AndroidStep android={distribution.android} base={getSiteData().meta.base} />
+    <AndroidStep android={androidForDisplay} base={getSiteData().meta.base} />
 
     {anyReady && (
       <p class="section-lead" style="margin-top: 14px; font-size: 14px;">

@@ -40,11 +40,10 @@ const guideHref = `${base}docs/install/android.html`
       </>
     )}
   </div>
-  <div>
-    {available ? (
+  <div class="android-actions">
+    {available && (
       <a class="btn btn-outline android-link" href={android.url ?? undefined} rel="noopener noreferrer">Получить приложение для Android</a>
-    ) : (
-      <a class="btn btn-outline android-link" href={guideHref}>Инструкция для Android</a>
     )}
+    <a class="btn btn-outline android-link" href={guideHref}>Инструкция для Android</a>
   </div>
 </aside>

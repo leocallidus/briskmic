@@ -62,18 +62,29 @@ test('Главная соответствует единому снимку ка
       }
     }
   }
-  // В DOM нет ссылок скачивания, которых нет среди проверенных ready-файлов.
+  // Шаг Android соответствует конфигурации: подтверждённый APK или честное ограничение.
+  const distribution = JSON.parse(readFileSync(resolve(siteRoot, 'config/distribution.json'), 'utf8')) as {
+    android: { status: string; url: string | null }
+  }
+  if (!catalog.paused && distribution.android.status === 'available' && distribution.android.url) {
+    allDownloadLinks.add(distribution.android.url)
+  }
+  // В DOM нет ссылок скачивания, которых нет среди проверенных ready-файлов (или подтверждённого APK).
   const anchors = await page.locator('a[href*="/releases/download/"]').evaluateAll((els) => els.map((el) => el.getAttribute('href') ?? ''))
   for (const href of anchors) expect(allDownloadLinks.has(href), `лишняя ссылка скачивания ${href}`).toBe(true)
   if (catalog.paused) {
-    expect(await page.locator('a[href*="/releases/download/"]').count()).toBe(0)
+    expect(anchors.length).toBe(0)
   }
-  // У Android нет фиктивных ссылок скачивания.
   const android = page.locator('#android')
   await expect(android).toContainText(/Android 10\+/)
   const androidHrefs = await android.locator('a[href]').evaluateAll((els) => els.map((el) => el.getAttribute('href') ?? ''))
   expect(androidHrefs).toContain(`${base}docs/install/android.html`)
-  for (const href of androidHrefs) expect(href).not.toMatch(/\.apk($|\?)/i)
+  if (!catalog.paused && distribution.android.status === 'available') {
+    expect(distribution.android.url).toMatch(/^https:\/\/github\.com\/leocallidus\/briskmic\/releases\/download\/v\d+\.\d+\.\d+\/briskmic-\d+\.\d+\.\d+\.apk$/)
+    expect(androidHrefs).toContain(distribution.android.url)
+  } else {
+    for (const href of androidHrefs) expect(href).not.toMatch(/\.apk($|\?)/i)
+  }
 })
 
 test('Архив и главы установки книги согласованы с каталогом и не выдают закрытые файлы', async ({ page }) => {
@@ -123,11 +134,18 @@ test('Архив и главы установки книги согласова�
       else expect(text).toMatch(/не опубликован|отсутствует|не подтверждён/i)
     }
     await page.goto(`${origin}${base}docs/install/android.html`, { waitUntil: 'networkidle' })
-    const distribution = JSON.parse(readFileSync(resolve(siteRoot, 'config/distribution.json'), 'utf8')) as { android: { status: string } }
-    if (distribution.android.status === 'unavailable') {
-      await expect(page.locator('#mdbook-content main')).toContainText('Публичная сборка для Android пока недоступна')
+    const distribution = JSON.parse(readFileSync(resolve(siteRoot, 'config/distribution.json'), 'utf8')) as {
+      android: { status: string; url: string | null }
+    }
+    const androidChapter = page.locator('#mdbook-content main')
+    if (catalog.paused) {
+      await expect(androidChapter).toContainText('загрузки приостановлены')
+      expect(await androidChapter.locator('a[href*=".apk"]').count()).toBe(0)
+    } else if (distribution.android.status === 'unavailable') {
+      await expect(androidChapter).toContainText('Публичная сборка для Android пока недоступна')
     } else {
-      await expect(page.locator('#mdbook-content main')).toContainText('подтверждённого источника')
+      await expect(androidChapter).toContainText('подтверждённого источника')
+      await expect(androidChapter.locator(`a[href="${distribution.android.url}"]`)).toHaveCount(1)
     }
   }
   // В книге нет тестового баннера в production-сборке.

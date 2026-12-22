@@ -420,28 +420,28 @@ html.js .theme-toggle {
 
 @media (max-width: 380px) {
   .header-inner {
-    padding-inline: 10px;
-    gap: 4px;
+    padding-inline: 8px;
+    gap: 3px;
   }
   .brand {
-    gap: 5px;
+    gap: 4px;
   }
   .brand-name {
-    font-size: 18px;
+    font-size: 17px;
   }
   .brand img {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
   }
   .header-download {
-    padding-inline: 8px !important;
+    padding-inline: 7px !important;
     font-size: 13px;
   }
   .header-actions {
-    gap: 4px;
+    gap: 3px;
   }
   .mobile-menu summary {
-    padding-inline: 8px;
+    padding-inline: 7px;
     font-size: 13px;
   }
   .theme-toggle {
@@ -1417,6 +1417,13 @@ html.js .scene-figure[data-run="done"] .scene * {
   margin-top: 4px;
 }
 
+.android-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .android-link {
   white-space: nowrap;
 }
@@ -2201,9 +2208,9 @@ html.js .scene-figure[data-run="done"] .scene * {
   .android-step {
     grid-template-columns: auto minmax(0, 1fr);
   }
-  .android-step .android-link {
+  .android-step .android-actions {
     grid-column: 2;
-    justify-self: start;
+    justify-content: flex-start;
   }
 }
 
@@ -2276,8 +2283,12 @@ html.js .scene-figure[data-run="done"] .scene * {
     gap: 12px;
     padding: 18px 16px;
   }
-  .android-step .android-link {
+  .android-step .android-actions {
     grid-column: auto;
+    width: 100%;
+    flex-direction: column;
+  }
+  .android-step .android-link {
     width: 100%;
   }
   .release-entry {

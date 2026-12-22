@@ -4,12 +4,12 @@
   "downloadsPaused": false,
   "pinnedVersion": null,
   "android": {
-    "status": "unavailable",
+    "status": "available",
     "minAndroid": "10",
     "abi": "arm64-v8a",
-    "url": null,
-    "source": null,
-    "verified": false
+    "url": "https://github.com/leocallidus/briskmic/releases/download/v0.1.0/briskmic-0.1.0.apk",
+    "source": "GitHub Releases · v0.1.0 (leocallidus/briskmic)",
+    "verified": true
   },
-  "notes": "Источник выпусков — публичный репозиторий leocallidus/briskmic. Android-клиент подключается после публикации подписанного APK в GitHub Releases."
+  "notes": "Источник выпусков — публичный репозиторий leocallidus/briskmic. Подписанный APK опубликован в v0.1.0 и проверяется перед сборкой сайта."
 }

@@ -160,8 +160,12 @@ export function buildBookTokens(
   }
 
   const android = distribution.android
-  if (android.status === 'available' && android.verified && android.url && android.source) {
-    tokens.android_status_block = `Публичная сборка для Android ${android.minAndroid}+ (${android.abi}) доступна из подтверждённого источника: ${android.source}.`
+  if (catalog.paused) {
+    tokens.android_status_block =
+      'Публичная сборка для Android временно не выдаётся: загрузки приостановлены. Руководство по установке остаётся доступным.'
+  } else if (android.status === 'available' && android.verified && android.url && android.source) {
+    const apkName = android.url.split('/').pop() || 'briskmic.apk'
+    tokens.android_status_block = `Публичная сборка для Android ${android.minAndroid}+ (${android.abi}) доступна из подтверждённого источника: [${apkName}](${android.url}) — ${android.source}.`
   } else {
     tokens.android_status_block =
       'Публичная сборка для Android пока недоступна. Для передачи звука нужны оба приложения; отладочные и неподписанные сборки не публикуются. Следите за разделом загрузок — подтверждённый источник появится там, когда будет готов к выпуску.'
