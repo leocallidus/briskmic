@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { startPreviewServer } from './preview'
-import { SITE_ROOT } from './lib/build-env'
+import { readGeneratedCatalog, SITE_ROOT } from './lib/build-env'
 
 async function main(): Promise<void> {
   const outDir = resolve(SITE_ROOT, 'evidence/screenshots')
@@ -51,11 +51,15 @@ async function main(): Promise<void> {
   await shot('downloads-390-light.png')
 
   await page.setViewportSize({ width: 1366, height: 768 })
-  await page.goto(`${url}changelog/v1.4.0/`, { waitUntil: 'networkidle' })
-  await shot('version-1.4.0-1366-light.png')
-  await page.setViewportSize({ width: 390, height: 844 })
-  await shot('version-1.4.0-390-light.png')
-  await page.setViewportSize({ width: 1366, height: 768 })
+  const catalog = readGeneratedCatalog()
+  const current = catalog.entries.find((entry) => entry.id === catalog.currentId)
+  if (current) {
+    await page.goto(`${url}changelog/v${current.version}/`, { waitUntil: 'networkidle' })
+    await shot(`version-${current.version}-1366-light.png`)
+    await page.setViewportSize({ width: 390, height: 844 })
+    await shot(`version-${current.version}-390-light.png`)
+    await page.setViewportSize({ width: 1366, height: 768 })
+  }
   await page.goto(`${url}docs/install/deb.html`, { waitUntil: 'networkidle' })
   await shot('chapter-deb-1366-light.png')
   await page.setViewportSize({ width: 390, height: 844 })

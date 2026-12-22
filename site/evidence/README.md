@@ -15,11 +15,15 @@
 | `logs/clean-copy-build.log` | Сборка из чистой копии без `docs/work-docs`, `dist/`, `target/`, `.tools/`, `node_modules` |
 | `logs/production-empty-gh-mock.log` | Production-сборка с origin=github и пустым массивом релизов (mock `gh`): `verify:production` OK, e2e Chromium 17 passed (4 fixture-only skipped) |
 | `logs/smoke-local.log` | Проверка синтаксиса и маршрутов `smoke-public.py` на локальном fixture-preview (`SMOKE_TEST_LOCAL=1`, скачивания пропущены) |
-| `logs/capture-evidence.log` | Список снятых скриншотов |
+| `logs/capture-evidence.log` | Список снятых скриншотов production-сборки (реальный Release `v0.1.0`) |
+| `logs/production-build.log`, `logs/production-verify.log`, `logs/production-verify-production.log` | Production-сборка из GitHub Releases (`v0.1.0`): 78 файлов, 34 HTML, 25 глав, 160 разделов поиска, 29 URL sitemap; `verify` и `verify:production` — OK |
+| `logs/public-smoke.log` | Анонимная проверка опубликованного сайта https://leocallidus.github.io/briskmic/: маршруты 200, неизвестная глава 404, 4 Linux-файла скачаны и сверены по размеру и SHA-256 |
+| `logs/public-apk-verify.log` | Публичный `briskmic-0.1.0.apk` скачан, SHA-256 совпал с `SHA256SUMS`, `apksigner verify` — `Verifies`, APK Signature Scheme v3 |
 | `vitals-lab.json` | Лабораторные LCP/CLS (3 прогона, Chromium, мобильный профиль с throttling) |
-| `screenshots/` | 15 PNG: 390/1366, светлая/тёмная темы, загрузки с раскрытой суммой, версия, глава, поиск, без JS |
+| `screenshots/` | 16 PNG production-сборки: 390/1366, светлая/тёмная темы, загрузки с раскрытой суммой, версия 0.1.0, глава, поиск, без JS; демонстрационной плашки нет |
 | `packaging/test-isolated.log` | Проверка четырёх форматов Linux: метаданные, состав, контейнеры Arch/Debian 13/Ubuntu 24.04/Fedora 44, AppImage с FUSE и без |
 | `packaging/package-hashes.txt` | SHA-256, размеры и сведения о бинарнике локальных кандидатов 0.1.0 (ревизии 1 и 2) |
 | `packaging/compat-binary-build.log` | Сборка бинарника glibc ≤ 2.31 через pinned `zig`/`cargo-zigbuild` |
+| `packaging/public-release-container-tests.log` | Проверка файлов публичного Release `v0.1.0`: SHA-256, установка/запуск под Xvfb/удаление в Arch, Ubuntu 24.04 и Fedora 44, запуск AppImage с FUSE, подпись APK |
 
-Скриншоты сняты с fixture-сборки (с баннером «Демонстрационные данные»); production-сборка проверяется теми же страницами без баннера через `verify:production`.
+Скриншоты и production-логи сняты с production-сборки, использующей GitHub Release `v0.1.0`; демонстрационной плашки и фиктивных ссылок в ней нет. Остальные логи (`build-fixture.log`, `verify.log`, `e2e-all-browsers.log`, `root-base.log`, `test-isolated.log`, `smoke-local.log`, а также `production-paused.log` и `production-empty-gh-mock.log`) относятся к более ранним локальным прогонам (fixture, offline, mock или пустой каталог) и сохранены как история проверок.

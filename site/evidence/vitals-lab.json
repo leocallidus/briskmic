@@ -2,24 +2,24 @@
   "environment": "Chromium Playwright 1.66.1, 390x844 @2x, CPU 4x slowdown, network 1.6 Mbps/70 ms (Fast 3G-like), local preview",
   "runs": [
     {
-      "lcp": 904,
+      "lcp": 844,
       "cls": 0,
-      "fcp": 904,
+      "fcp": 844,
       "lcpElement": "h1#hero-title"
     },
     {
-      "lcp": 776,
+      "lcp": 744,
       "cls": 0,
-      "fcp": 776,
+      "fcp": 744,
       "lcpElement": "h1#hero-title"
     },
     {
-      "lcp": 768,
+      "lcp": 740,
       "cls": 0,
-      "fcp": 768,
+      "fcp": 740,
       "lcpElement": "h1#hero-title"
     }
   ],
-  "medianLcpMs": 776,
+  "medianLcpMs": 744,
   "maxCls": 0
 }

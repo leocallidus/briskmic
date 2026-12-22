@@ -1,0 +1,18 @@
+=== PUBLIC RELEASE v0.1.0 verification ===
+Downloaded assets verified: 5 files
+--- Arch Linux container ---
+briskmic 0.1.0-1
+ARCH_PUBLIC_OK
+--- Ubuntu 24.04 container ---
+briskmic 0.1.0-1
+UBUNTU_PUBLIC_OK
+--- Fedora 44 container ---
+briskmic-0.1.0-1.x86_64
+FEDORA_PUBLIC_OK
+--- AppImage FUSE host test ---
+--- AppImage FUSE host test (after chmod +x, as documented) ---
+APPIMAGE_PUBLIC_OK
+--- APK signature ---
+Signer #1 certificate DN: CN=briskmic, OU=briskmic, O=briskmic, C=RU
+Signer #1 certificate SHA-256 digest: 31a2ff5b57bf167c42ba05127056d84a5dd031fd045b71953602a8fc5def7b16
+=== ALL PUBLIC CHECKS PASSED ===

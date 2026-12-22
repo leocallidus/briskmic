@@ -2,7 +2,7 @@
 
 Статический сайт на Astro 7 и книга mdBook 0.5.4, которые собираются в один каталог `site/dist/` для GitHub Pages. Источник версий, заметок и файлов — публичные GitHub Releases (через `gh api` на этапе сборки); браузер посетителя никогда не обращается к GitHub API.
 
-> **Текущее состояние публикации.** В рабочей копии нет `.git`, подтверждённого `OWNER/REPO` и публичных выпусков, поэтому публикация на GitHub Pages не выполнялась. Это не мешает локальной сборке, тестам и проверке на синтетических данных. Точные условия продолжения — в конце этого файла и в [ACCEPTANCE.md](ACCEPTANCE.md).
+> **Текущее состояние публикации.** Репозиторий: `leocallidus/briskmic` (публичный, ветка `main`). GitHub Release `v0.1.0` опубликован workflow `release.yml` и содержит четыре пакета Linux, подписанный `briskmic-0.1.0.apk` и `SHA256SUMS`. Сайт и книга опубликованы workflow `pages.yml` на GitHub Pages: **https://leocallidus.github.io/briskmic/** и **https://leocallidus.github.io/briskmic/docs/**. Публичная проверка без авторизации и контейнерные проверки опубликованных пакетов пройдены; подробности — в [ACCEPTANCE.md](ACCEPTANCE.md).
 
 ## Структура
 
@@ -38,7 +38,7 @@ packaging/linux/               рецепты четырёх форматов Li
 
 ## Локальный запуск на синтетических данных
 
-Из корня проекта (fixture-режим не требует сети для GitHub и заметно маркирован баннером «Демонстрационные данные · тестовая сборка, не для публикации»):
+Из корня проекта (fixture-режим не требует сети для GitHub; видимой плашки нет, но сборка использует `origin: fixture`, `noindex` и синтетические ссылки `example/briskmic-fixture`, а `verify:production` всегда её отклоняет):
 
 ```bash
 export SITE_ORIGIN="http://127.0.0.1:4173"
@@ -65,16 +65,16 @@ npm --prefix site run test:e2e
 ### Демо-режим и изоляция тестовых данных
 
 - Fixture-каталог лежит в `site/tests/fixtures/`; ссылки ведут на `github.com/example/briskmic-fixture`, размеры и SHA-256 вычислены для детерминированных синтетических байтов (`fixturePayload`). Скачивание в E2E перехватывается Playwright.
-- `build-meta.json` фиксирует `mode: "fixture"` и `fixture: true`; в HTML добавляется видимый баннер, в `<head>` — `noindex, nofollow` (включая книгу).
+- `build-meta.json` фиксирует `mode: "fixture"` и `fixture: true`; в `<head>` добавляется `noindex, nofollow` (включая книгу); видимой плашки о демонстрации нет.
 - `npm --prefix site run verify:production` **всегда отклоняет** fixture-сборку, локальный `SITE_ORIGIN`, `example/briskmic-fixture`, тестовые строки и файлы вне разрешённого набора. Никогда не публикуйте fixture-сборку.
 
 ## Production-сборка из GitHub Releases
 
 ```bash
-export SITE_ORIGIN="https://<owner>.github.io"
-export SITE_BASE="/<repo>/"           # или "/" для сайта в корне
-export RELEASE_REPO="<owner>/<repo>"  # можно задать в config/distribution.json
-export GH_TOKEN="$(gh auth token)"    # только для шага чтения GitHub Releases
+export SITE_ORIGIN="https://leocallidus.github.io"
+export SITE_BASE="/briskmic/"            # или "/" для сайта в корне
+export RELEASE_REPO="leocallidus/briskmic"  # уже задан в config/distribution.json
+export GH_TOKEN="$(gh auth token)"       # только для шага чтения GitHub Releases
 npm --prefix site run build
 npm --prefix site run verify
 npm --prefix site run verify:production
@@ -157,7 +157,7 @@ Workflow `pages.yml`:
    Заметки — по шаблону из `WEBSITE-IMPLEMENTATION.md` §9.2 (сначала «Перед обновлением», затем «Добавлено/Изменено/Исправлено/Известные ограничения»). Не добавляйте `debug`, `unsigned`, `src.rpm`, архивы и посторонние файлы. Digest (`sha256:...`) задаёт GitHub; при его отсутствии приложите `SHA256SUMS`.
 3. Запустите `pages.yml` через `gh` (см. выше). Проверьте, что задачи `build`, `deploy`, `smoke` не пропущены, и откройте публичный URL без авторизации.
 4. Для изменения только заметок/исправления опечатки или отзыва файла повторите запуск `pages.yml` после правки релиза; плановый ежедневный запуск можно добавить в `pages.yml` при необходимости.
-5. Android-клиент: менять `config/distribution.json → android` можно только после появления подтверждённого **подписанного** источника и проверки совместимости; валидатор отклоняет `debug`/`unsigned`/`test` в URL или источнике и требует `verified: true`, `source` и HTTPS `url`. Публичная конфигурация сейчас — `unavailable` с честным пояснением.
+5. Android-клиент: в `config/distribution.json → android` указан подтверждённый подписанный APK из `v0.1.0` (`status: available`, `verified: true`, HTTPS `url`, `source`). Валидатор отклоняет `debug`/`unsigned`/`test` в URL или источнике; при `downloadsPaused` ссылка на APK автоматически скрывается. Для новой версии обновляйте URL только после публикации подписанного APK в GitHub Release.
 
 ### Откат и восстановление
 
@@ -188,11 +188,12 @@ Workflow `pages.yml`:
 - [ACCEPTANCE.md](ACCEPTANCE.md) — матрица A01–A24, окружение, команды, ссылки на доказательства и точные внешние условия для незакрытых строк.
 - `site/evidence/` — обезличенные скриншоты и логи (вне `site/dist/`).
 
-## Текущие внешние условия для публикации
+## Текущее состояние и что остаётся внешним
 
-1. Подтвердить `OWNER/REPO` и основную ветку, иметь права на запись в репозиторий и настройку Pages (или получить их от владельца).
-2. Убедиться, что репозиторий публичный (или настроить доступные публичные Releases) и что GitHub Pages не занят другим сайтом; при необходимости настроить `build_type=workflow` и окружение `github-pages`.
-3. Опубликовать хотя бы один стабильный Release с проверенными пакетами (или осознанно включить `downloadsPaused` для справочной версии).
-4. Для Android — получить подтверждённый подписанный клиент и совместимый источник; до этого конфигурация остаётся `unavailable`.
+1. Репозиторий `leocallidus/briskmic` публичный, ветка `main`, Pages настроен через `build_type=workflow`; сайт и книга развёрнуты и проверены анонимно.
+2. Release `v0.1.0` создан workflow `release.yml`: 4 пакета Linux, подписанный APK (`CN=briskmic`, сертификат SHA-256 `31a2ff5b…`) и `SHA256SUMS`.
+3. Для следующей версии: поднять версию в `Cargo.toml`, добавить `.github/release-notes/v<версия>.md`, запустить `release.yml`, обновить URL Android в `config/distribution.json` и выполнить `pages.yml` (или дождаться push-запуска).
+4. Остаются непроверенными физические сценарии: реальный звук OBS/плеера, USB-модем, ADB, установка APK на физический телефон и акустический пилот; ручной тест с Orca не проводился.
+5. Ключ подписи Android хранится вне репозитория (`~/.config/briskmic/release.keystore`) и в секретах GitHub Actions; пароль и keystore в Git не попадают.
 
-Локальный preview на `http://127.0.0.1:4173/briskmic/` **не является** публичной версией.
+Локальный preview на `http://127.0.0.1:4173/briskmic/` — только локальная копия; публичная версия находится на `https://leocallidus.github.io/briskmic/`.

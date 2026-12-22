@@ -1,0 +1,28 @@
+# Анонимная публичная проверка сайта briskmic
+URL: https://leocallidus.github.io/briskmic/
+Дата (UTC): 2026-12-22T14:59:16Z
+Авторизация: нет (токены не используются)
+
+200 https://leocallidus.github.io/briskmic/ (44389 байт)
+200 https://leocallidus.github.io/briskmic/changelog/ (10646 байт)
+200 https://leocallidus.github.io/briskmic/credits/ (12110 байт)
+200 https://leocallidus.github.io/briskmic/docs/ (25960 байт)
+200 https://leocallidus.github.io/briskmic/docs/quick-start.html (28951 байт)
+200 https://leocallidus.github.io/briskmic/docs/install/arch.html (27209 байт)
+200 https://leocallidus.github.io/briskmic/docs/install/deb.html (27201 байт)
+200 https://leocallidus.github.io/briskmic/docs/install/rpm.html (26446 байт)
+200 https://leocallidus.github.io/briskmic/docs/install/appimage.html (27899 байт)
+200 https://leocallidus.github.io/briskmic/docs/install/android.html (27348 байт)
+200 https://leocallidus.github.io/briskmic/docs/search-index.json (154374 байт)
+404 https://leocallidus.github.io/briskmic/docs/missing-page-for-check.html
+строк форматов на главной: 4
+загрузка arch: https://github.com/leocallidus/briskmic/releases/download/v0.1.0/briskmic-0.1.0-1-x86_64.pkg.tar.zst
+  получено 8867084 байт, SHA-256 445fe94db884a240022e1a7f68db368ffc0d079a4159e7f53955cd410fd27c13, имя 37e7d79e-dc7c-42e8-b9b4-b1e00922cafb, тип application/octet-stream
+загрузка deb: https://github.com/leocallidus/briskmic/releases/download/v0.1.0/briskmic_0.1.0-1_amd64.deb
+  получено 7041094 байт, SHA-256 7db994130243f6f95da73161c0f8f6a96902e0cb5dc63f85bbd902716b16aff0, имя ad2faa65-e166-4e3f-bba1-c015c24cbe3b, тип application/octet-stream
+загрузка rpm: https://github.com/leocallidus/briskmic/releases/download/v0.1.0/briskmic-0.1.0-1.x86_64.rpm
+  получено 7056098 байт, SHA-256 d59810e0d15022ceaab6ede743022f908f4a22dc30af9b9cdc181c583348df8e, имя f281d8ac-a79e-4c13-be02-fea5624cf807, тип application/octet-stream
+загрузка appimage: https://github.com/leocallidus/briskmic/releases/download/v0.1.0/briskmic-0.1.0-x86_64.AppImage
+  получено 9525752 байт, SHA-256 51b2f17148b01eef788821d81fad335c3e7f3ffefde179b374e5ac33e9e092fd, имя a09a5b6d-e7e4-4b5d-92ce-b809ceb82d42, тип application/octet-stream
+
+SMOKE OK

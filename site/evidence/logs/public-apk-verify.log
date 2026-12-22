@@ -1,0 +1,26 @@
+# Проверка подписи публичного APK briskmic 0.1.0
+URL: https://github.com/leocallidus/briskmic/releases/download/v0.1.0/briskmic-0.1.0.apk
+Дата (UTC): 2026-12-22T14:59:47Z
+
+SHA-256: b61be80689da78e924820ebbe9b7acfca5644668b2a9a4689e659d2ab61ac28e
+Ожидаемый SHA-256 (SHA256SUMS): b61be80689da78e924820ebbe9b7acfca5644668b2a9a4689e659d2ab61ac28e
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=briskmic, OU=briskmic, O=briskmic, C=RU
+Signer #1 certificate SHA-256 digest: 31a2ff5b57bf167c42ba05127056d84a5dd031fd045b71953602a8fc5def7b16
+Signer #1 certificate SHA-1 digest: 2e33535c7ff56af75c1267670f6f55066c7fdaf5
+Signer #1 certificate MD5 digest: 2ad30b5016d0d6d4a30710e5d5fbd040
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 4096
+Signer #1 public key SHA-256 digest: 4a770948038e5195cb453f0ca6aaf1e8990ec720978af641979b7d3395f0f3f9
+Signer #1 public key SHA-1 digest: 9609fb99d4be7b470bfc73fd5635779cf10dd19a
+Signer #1 public key MD5 digest: 9bcf99dcd150f95cee7e0dc820571775
+
+Итог: apksigner verify exit=0

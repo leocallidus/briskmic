@@ -1,0 +1,33 @@
+npm notice run briskmic-site@1.0.0 build
+npm notice run tsx scripts/build.ts --mode production
+[build] режим=production, origin=https://leocallidus.github.io, base=/briskmic/, origin данных=github
+[build] книга подготовлена: /home/leo/Projects/briskmic/site/.generated/book
+21:54:18 [types] Generated 57ms
+21:54:18 [build] output: "static"
+21:54:18 [build] mode: "static"
+21:54:18 [build] directory: /home/leo/Projects/briskmic/site/dist/
+21:54:18 [build] Collecting build info...
+21:54:18 [build] ✓ Completed in 77ms.
+21:54:18 [build] Building static entrypoints...
+21:54:18 [vite] ✓ built in 268ms
+21:54:18 [vite] ✓ built in 29ms
+21:54:18 [build] Rearranging server assets...
+
+ generating static routes 
+21:54:18   ├─ /404.html (+10ms) 
+21:54:18   ├─ /changelog/v0.1.0/index.html (+5ms) 
+21:54:18   ├─ /changelog/index.html (+3ms) 
+21:54:18   ├─ /credits/index.html (+2ms) 
+21:54:18   ├─ /index.html (+9ms) 
+21:54:18 ✓ Completed in 44ms.
+
+21:54:18 [build] ✓ Completed in 402ms.
+21:54:18 [build] 5 page(s) built in 482ms
+21:54:18 [build] Complete!
+[build] Astro собран
+ INFO Book building has started
+ INFO Running the html backend
+ INFO HTML book written to `/home/leo/Projects/briskmic/site/dist/docs`
+[build] mdBook собран в dist/docs
+[build] готово за 13071 мс; глав=25, разделов поиска=160, URL в sitemap=29
+[build] выход: /home/leo/Projects/briskmic/site/dist
