@@ -1,6 +1,6 @@
 # Приёмка сайта briskmic
 
-Дата проверки: **22 декабря 2026**. Документ фиксирует фактические результаты после публикации. Связанные документы: [README.md](README.md), [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [CONTENT-MAP.md](CONTENT-MAP.md), `packaging/linux/README.md`, корневой [README.md](../README.md).
+Дата проверки: **22 декабря 2026**. Документ фиксирует фактические результаты после публикации. Связанные документы: [README.md](README.md), [README.ru.md](README.ru.md), [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [CONTENT-MAP.md](CONTENT-MAP.md), `packaging/linux/README.md`, корневой [README.md](../README.md).
 
 ## 1. Итог
 
@@ -88,7 +88,7 @@
 | A21 | **пройдено** | `site-check.yml` — без секретов и деплоя, `contents: read`; `pages.yml` — `build` только read, `deploy` — `pages: write`/`id-token: write`, `smoke` — read; F12/F14 подтверждены тестами, production-guard отклоняет фикстуры. |
 | A22 | **пройдено** | Release `v0.1.0` и сайт выпущены через GitHub Actions/`gh` из `main`: run `51081035158` (success), pages run `51086488547` (success), SHA `4a7ee46`; Pages настроен через `gh api POST ... build_type=workflow`. |
 | A23 | **пройдено** | Анонимная проверка https://leocallidus.github.io/briskmic/: 200 на главной, журнале, книге, 4 главах установки, Android-главе, credits, поисковом индексе; 404 на неизвестной главе; 5 файлов Release скачаны и сверены по SHA-256; APK подпись/`Verifies`. |
-| A24 | **пройдено** | F13/F15/E09 воспроизведены локально (удаление страниц/ссылок, пауза выдачи без API и файлов), инструкция отката — в `site/README.md`; повторный деплой после исправлений выполнялся (успешные запуски pages).
+| A24 | **пройдено** | F13/F15/E09 воспроизведены локально (удаление страниц/ссылок, пауза выдачи без API и файлов), инструкция отката — в `site/README.md` / `site/README.ru.md`; повторный деплой после исправлений выполнялся (успешные запуски pages).
 
 ## 6. Контрольные случаи F01–F16 и E01–E10
 

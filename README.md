@@ -200,7 +200,7 @@ Production build rules:
 - `downloadsPaused: true` produces an offline reference build without release links or install commands;
 - fixtures are marked only by metadata/`noindex` and are always rejected by `verify:production`.
 
-See [`site/README.md`](site/README.md) for the complete local, release, publish, and rollback instructions.
+See [`site/README.md`](site/README.md) for the complete local, release, publish, and rollback instructions (also available in [Russian](site/README.ru.md)).
 
 ## Automation
 
