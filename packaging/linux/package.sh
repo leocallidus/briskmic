@@ -10,6 +10,7 @@ stage="$root/dist/briskmic-$version-linux-x86_64"
 rm -rf "$stage"
 PREFIX="$stage" BRISKMIC_BINARY="$root/target/release/briskmic" bash packaging/linux/install.sh
 install -Dm644 docs/USER-GUIDE.md "$stage/share/doc/briskmic/USER-GUIDE.md"
+install -Dm644 LICENSE "$stage/share/doc/briskmic/LICENSE"
 tar -C "$root/dist" -czf "$root/dist/briskmic-$version-linux-x86_64.tar.gz" "briskmic-$version-linux-x86_64"
 sha256sum "$root/dist/briskmic-$version-linux-x86_64.tar.gz" > "$root/dist/briskmic-$version-linux-x86_64.tar.gz.sha256"
 echo "Артефакт: $root/dist/briskmic-$version-linux-x86_64.tar.gz"

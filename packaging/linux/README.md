@@ -9,7 +9,8 @@
 - `usr/bin/briskmic` — оптимизированный x86-64 бинарник;
 - `usr/share/applications/briskmic.desktop` — `Exec=briskmic`, `Icon=briskmic`, `StartupWMClass=briskmic`;
 - `usr/share/icons/hicolor/{16,24,32,48,64,128,256,512}x…/apps/briskmic.png` и `scalable/apps/briskmic.svg`;
-- `usr/share/doc/briskmic/USER-GUIDE.md` и `USER-GUIDE-EN.md` — только пользовательские руководства.
+- `usr/share/doc/briskmic/USER-GUIDE.md` и `USER-GUIDE-EN.md` — только пользовательские руководства;
+- `usr/share/doc/briskmic/LICENSE` — текст лицензии MIT (метаданные пакетов: `license=('MIT')` / `License: MIT`).
 
 Раскладка и установка переиспользуют существующий `packaging/linux/install.sh` (во временный `PREFIX`), удаление — `uninstall.sh`/штатный менеджер пакетов.
 

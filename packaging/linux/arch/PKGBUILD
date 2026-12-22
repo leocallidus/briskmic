@@ -6,7 +6,7 @@ pkgver="${BRISKMIC_VERSION:-0.1.0}"
 pkgrel="${BRISKMIC_PKGREL:-1}"
 pkgdesc="Android phone as a microphone and speakers for Linux (PipeWire)"
 arch=('x86_64')
-license=('Custom')
+license=('MIT')
 depends=('glibc' 'libgcc' 'libpipewire')
 optdepends=(
   'pipewire: running PipeWire server for audio routes'

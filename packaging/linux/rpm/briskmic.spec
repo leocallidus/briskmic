@@ -4,7 +4,7 @@ Name: briskmic
 Version: __VERSION__
 Release: __RELEASE__
 Summary: Android phone as microphone and speakers for Linux
-License: Custom
+License: MIT
 BuildArch: x86_64
 ExclusiveArch: x86_64
 AutoReqProv: no
@@ -26,6 +26,7 @@ cp -a %{briskmic_stage}/usr %{buildroot}/usr
 /usr/share/applications/briskmic.desktop
 /usr/share/doc/briskmic/USER-GUIDE.md
 /usr/share/doc/briskmic/USER-GUIDE-EN.md
+/usr/share/doc/briskmic/LICENSE
 /usr/share/icons/hicolor/*/apps/briskmic.png
 /usr/share/icons/hicolor/scalable/apps/briskmic.svg
 

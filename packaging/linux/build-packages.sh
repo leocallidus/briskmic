@@ -48,6 +48,7 @@ mkdir -p "$stage"
 PREFIX="$stage/usr" BRISKMIC_BINARY="$binary" bash "$root/packaging/linux/install.sh" >&2
 install -Dm644 "$root/docs/USER-GUIDE.md" "$stage/usr/share/doc/briskmic/USER-GUIDE.md"
 install -Dm644 "$root/docs/USER-GUIDE-EN.md" "$stage/usr/share/doc/briskmic/USER-GUIDE-EN.md"
+install -Dm644 "$root/LICENSE" "$stage/usr/share/doc/briskmic/LICENSE"
 if command -v desktop-file-validate >/dev/null 2>&1; then
   desktop-file-validate "$stage/usr/share/applications/briskmic.desktop"
 fi
@@ -62,7 +63,7 @@ if ! grep -q '^Exec=briskmic$' "$stage/usr/share/applications/briskmic.desktop" 
   echo "desktop-файл не согласован с идентификатором briskmic" >&2
   exit 1
 fi
-for path in "$stage/usr/bin/briskmic" "$stage/usr/share/icons/hicolor/512x512/apps/briskmic.png" "$stage/usr/share/icons/hicolor/scalable/apps/briskmic.svg" "$stage/usr/share/doc/briskmic/USER-GUIDE.md"; do
+for path in "$stage/usr/bin/briskmic" "$stage/usr/share/icons/hicolor/512x512/apps/briskmic.png" "$stage/usr/share/icons/hicolor/scalable/apps/briskmic.svg" "$stage/usr/share/doc/briskmic/USER-GUIDE.md" "$stage/usr/share/doc/briskmic/LICENSE"; do
   [[ -f "$path" ]] || { echo "Нет обязательного файла $path" >&2; exit 1; }
 done
 
