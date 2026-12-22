@@ -13,10 +13,10 @@ version="$(sed -n 's/^version = "\([^"]*\)"/\1/p' Cargo.toml | head -1)"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Не удалось прочитать версию из Cargo.toml" >&2; exit 1; }
 release="${PKG_RELEASE:-1}"
 [[ "$release" =~ ^[1-9][0-9]*$ ]] || { echo "PKG_RELEASE должен быть положительным целым" >&2; exit 1; }
-if [[ -n "${GITHUB_REF_NAME:-}" ]]; then
-  case "$GITHUB_REF_NAME" in
+if [[ "${GITHUB_REF_TYPE:-}" == "tag" || "${GITHUB_REF:-}" == refs/tags/* ]]; then
+  case "${GITHUB_REF_NAME:-}" in
     "v$version"|"$version") ;;
-    *) echo "Тег $GITHUB_REF_NAME не совпадает с версией Cargo.toml $version" >&2; exit 1 ;;
+    *) echo "Тег ${GITHUB_REF_NAME:-} не совпадает с версией Cargo.toml $version" >&2; exit 1 ;;
   esac
 fi
 
