@@ -1,0 +1,77 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import { getSiteData } from '../lib/site-data'
+
+const { meta } = getSiteData()
+const base = meta.base
+const assets = [
+  {
+    title: 'Знак briskmic «Петля b»',
+    body: 'Утверждённый знак проекта: assets/brand/briskmic.svg и локальные PNG-размеры. Цвета #020526 и #3BFB9A сохранены.',
+    source: '/assets/brand/ (рабочий репозиторий проекта)',
+  },
+  {
+    title: 'Arch Linux',
+    body: 'Локальный SVG с официальной страницы Artwork. Знак используется для указания формата пакета .pkg.tar.zst и не означает одобрения со стороны Arch Linux.',
+    source: 'https://archlinux.org/art/ · https://archlinux.org/static/logos/archlinux-logo-dark-scalable.svg',
+    href: 'https://archlinux.org/art/',
+  },
+  {
+    title: 'Debian',
+    body: 'Локальный SVG Open Use Logo. Знак используется для указания формата пакета .deb для Debian и Ubuntu; это не означает одобрения проекта Debian.',
+    source: 'https://www.debian.org/logos/ · https://www.debian.org/logos/openlogo.svg',
+    href: 'https://www.debian.org/logos/',
+  },
+  {
+    title: 'Ubuntu',
+    body: 'Локальный SVG логотипа Ubuntu 2022. Знак используется для указания формата .deb для Debian и Ubuntu; Ubuntu и Canonical являются товарными знаками Canonical Ltd.',
+    source: 'https://design.ubuntu.com/brand · https://assets.ubuntu.com/v1/ff6a9a38-ubuntu-logo-2022.svg',
+    href: 'https://design.ubuntu.com/brand',
+  },
+  {
+    title: 'Fedora',
+    body: 'Локальный PNG официального логотипа Fedora со страницы проекта. Знак используется для указания формата пакета .rpm для Fedora и не означает одобрения Fedora Project.',
+    source: 'https://docs.fedoraproject.org/en-US/project/brand/ · https://fedoraproject.org/wiki/Logo',
+    href: 'https://docs.fedoraproject.org/en-US/project/brand/',
+  },
+  {
+    title: 'AppImage — собственная пиктограмма',
+    body: 'Собственная пиктограмма переносимого файла, подготовленная для briskmic. Не является официальным логотипом AppImage; обозначает формат запуска .AppImage, а не отдельный дистрибутив.',
+    source: 'Подготовлено для briskmic; сведения о формате — https://appimage.org/',
+  },
+  {
+    title: 'Шрифты',
+    body: 'Внешние веб-шрифты не загружаются. Используется системный стек шрифтов с поддержкой кириллицы и моноширинный стек для версий, имён файлов и сумм.',
+    source: 'Локальные системные шрифты браузера',
+  },
+]
+---
+
+<SiteLayout
+  title="Источники и материалы · briskmic"
+  description="Происхождение знаков, логотипов дистрибутивов и шрифтов на сайте briskmic."
+  canonicalPath="credits/"
+>
+  <section class="section">
+    <div class="container prose">
+      <h1>Источники и материалы</h1>
+      <p class="muted">
+        Здесь перечислены сторонние знаки и материалы, использованные на сайте. Логотипы дистрибутивов принадлежат их
+        правообладателям и показывают только выбранный формат пакета; они не означают рекомендацию или одобрение
+        briskmic.
+      </p>
+      <ul class="asset-list">
+        {assets.map((asset) => (
+          <li class="asset-item">
+            <h2>{asset.title}</h2>
+            <p>{asset.body}</p>
+            <p>
+              Источник: {asset.href ? <a href={asset.href} rel="noopener noreferrer">{asset.source}</a> : asset.source}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p><a href={`${base}`}>← Вернуться на главную</a></p>
+    </div>
+  </section>
+</SiteLayout>

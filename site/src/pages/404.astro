@@ -1,0 +1,30 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import { getSiteData } from '../lib/site-data'
+const { meta } = getSiteData()
+---
+
+<SiteLayout
+  title="Страница не найдена · briskmic"
+  description="Запрошенная страница briskmic не найдена. Перейдите к загрузкам, руководству или журналу изменений."
+  canonicalPath="404.html"
+  noindex
+>
+  <section class="section">
+    <div class="container">
+      <div class="empty-state">
+        <p class="mono" style="margin-bottom: 8px; color: var(--warn); font-weight: 700;">Ошибка 404</p>
+        <h1 style="margin: 0 0 10px; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.12; letter-spacing: -0.03em;">Страница не найдена</h1>
+        <p>
+          Проверьте адрес или начните с одного из разделов. Возможно, страница переехала или ссылка набрана с опечаткой.
+        </p>
+        <div class="version-links">
+          <a class="text-link" href={`${meta.base}`}>На главную <span aria-hidden="true">→</span></a>
+          <a class="text-link" href={`${meta.base}#download`}>К загрузкам <span aria-hidden="true">→</span></a>
+          <a class="text-link" href={`${meta.base}docs/`}>Руководство <span aria-hidden="true">→</span></a>
+          <a class="text-link" href={`${meta.base}changelog/`}>Журнал изменений <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

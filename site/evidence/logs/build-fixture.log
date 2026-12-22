@@ -1,0 +1,38 @@
+npm notice run briskmic-site@1.0.0 build:fixture
+npm notice run tsx scripts/build.ts --mode fixture
+[build] режим=fixture, origin=http://127.0.0.1:4173, base=/briskmic/, origin данных=fixture
+[build] книга подготовлена: <project>/site/.generated/book
+19:07:58 [types] Generated 50ms
+19:07:58 [build] output: "static"
+19:07:58 [build] mode: "static"
+19:07:58 [build] directory: <project>/site/dist/
+19:07:58 [build] Collecting build info...
+19:07:58 [build] ✓ Completed in 70ms.
+19:07:58 [build] Building static entrypoints...
+19:07:58 [vite] ✓ built in 275ms
+19:07:58 [vite] ✓ built in 31ms
+19:07:58 [build] Rearranging server assets...
+
+ generating static routes 
+19:07:58   ├─ /404.html (+11ms) 
+19:07:58   ├─ /changelog/v1.4.0/index.html (+5ms) 
+19:07:58   ├─ /changelog/v1.3.9/index.html (+3ms) 
+19:07:58   ├─ /changelog/index.html (+3ms) 
+19:07:58   ├─ /credits/index.html (+2ms) 
+19:07:58   ├─ /index.html (+8ms) 
+19:07:58 ✓ Completed in 46ms.
+
+19:07:58 [build] ✓ Completed in 403ms.
+19:07:58 [build] 6 page(s) built in 475ms
+19:07:58 [build] Complete!
+[build] Astro собран
+ INFO Book building has started
+ INFO Running the html backend
+ INFO HTML book written to `<project>/site/dist/docs`
+[build] mdBook собран в dist/docs
+[build] готово за 1394 мс; глав=25, разделов поиска=160, URL в sitemap=30
+[build] журнал исключений:
+  - Релиз v1.5.0-rc.1 не включён: черновик, предварительный выпуск или недопустимые метаданные
+  - Релиз v1.4.1 не включён: черновик, предварительный выпуск или недопустимые метаданные
+  - Релиз nightly не включён: черновик, предварительный выпуск или недопустимые метаданные
+[build] выход: <project>/site/dist

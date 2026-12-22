@@ -1,0 +1,107 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import { getSiteData, hasAnyReadyPackage } from '../../lib/site-data'
+import { renderNote } from '../../lib/markdown'
+import { formatDateRu, formatDateTimeAttr } from '../../lib/presentation'
+import { versionPage } from '../../lib/routes'
+import type { ReleaseNote } from '../../lib/types'
+
+export function getStaticPaths() {
+  const { catalog } = getSiteData()
+  return catalog.entries.map((note, index) => ({
+    params: { version: `v${note.version}` },
+    props: {
+      note,
+      newer: catalog.entries[index - 1] ?? null,
+      older: catalog.entries[index + 1] ?? null,
+    },
+  }))
+}
+
+interface Props {
+  note: ReleaseNote
+  newer: ReleaseNote | null
+  older: ReleaseNote | null
+}
+
+const { note, newer, older } = Astro.props
+const { catalog, meta } = getSiteData()
+const base = meta.base
+const rendered = renderNote(note.body, { relativeBase: base })
+const current = catalog.currentId === note.id
+const currentEntry = catalog.entries.find((entry) => entry.id === catalog.currentId) ?? null
+const anyReady = hasAnyReadyPackage(catalog)
+---
+
+<SiteLayout
+  title={`briskmic ${note.version} — изменения и загрузка`}
+  description={`Что изменилось в briskmic ${note.version}: описание выпуска от ${formatDateRu(note.publishedAt)}, ссылки и шаги обновления.`}
+  canonicalPath={`changelog/v${note.version}/`}
+  active="changes"
+>
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Навигационная цепочка">
+        <a href={base}>Главная</a>
+        <span aria-hidden="true">/</span>
+        <a href={`${base}changelog/`}>Журнал изменений</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{note.version}</span>
+      </nav>
+      <div class="release-article">
+        <header class="release-header">
+          <p class="release-kicker">briskmic · версия</p>
+          <h1>{note.version}</h1>
+          {note.title && note.title !== note.tag && <p class="release-title">{note.title}</p>}
+          <div class="release-info">
+            <span>Опубликовано: <time datetime={formatDateTimeAttr(note.publishedAt)}>{formatDateRu(note.publishedAt)}</time> (UTC)</span>
+            {current && <span class="badge-current">Текущая версия</span>}
+          </div>
+        </header>
+
+        {!current && currentEntry && (
+          <div class="callout callout-warn">
+            <p>
+              Эта страница описывает версию {note.version}. Основная кнопка «Скачать» ведёт на текущую версию
+              {currentEntry.version}.
+              {anyReady && (
+                <> <a href={`${base}#download`}>Скачать текущую версию {currentEntry.version}</a>.</>
+              )}
+            </p>
+          </div>
+        )}
+
+        {rendered.hasBody ? (
+          <div class="release-body" set:html={rendered.html} />
+        ) : (
+          <p class="release-empty-note">
+            Автор пока не добавил описание выпуска. Дата публикации: <time datetime={formatDateTimeAttr(note.publishedAt)}>{formatDateRu(note.publishedAt)}</time>.
+          </p>
+        )}
+
+        <div class="detail-links" style="margin-top: 18px;">
+          <a href={note.htmlUrl} rel="noopener noreferrer">Оригинал выпуска на GitHub</a>
+        </div>
+
+        <nav class="release-nav" aria-label="Соседние версии">
+          <div class="release-nav-group">
+            {older && (
+              <a class="btn btn-outline" rel="prev" href={versionPage(base, older.version)}>
+                <span aria-hidden="true">←</span> Предыдущая {older.version}
+              </a>
+            )}
+            {newer && (
+              <a class="btn btn-outline" rel="next" href={versionPage(base, newer.version)}>
+                Следующая {newer.version} <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+          <div class="release-nav-group">
+            <a class="text-link" href={`${base}changelog/`}>Все версии</a>
+            <a class="text-link" href={`${base}#download`}>К загрузкам</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

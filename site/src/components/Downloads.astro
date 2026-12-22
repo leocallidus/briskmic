@@ -1,0 +1,103 @@
+---
+import PackageRow from './PackageRow.astro'
+import AndroidStep from './AndroidStep.astro'
+import { currentRelease } from '../lib/catalog'
+import { PACKAGE_DEFINITIONS } from '../lib/presentation'
+import { getSiteData, hasAnyReadyPackage } from '../lib/site-data'
+import { formatDateRu, formatDateTimeAttr } from '../lib/presentation'
+
+const { catalog, distribution } = getSiteData()
+const current = currentRelease(catalog)
+const hasRelease = current !== null
+const anyReady = hasAnyReadyPackage(catalog)
+const androidAvailable = distribution.android.status === 'available' && distribution.android.verified
+const version = current?.version ?? null
+---
+
+<section class="section" id="download" aria-labelledby="download-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="release-meta">
+          {current ? (
+            <>
+              <span class="version-chip">Версия {current.version}</span>
+              <time datetime={formatDateTimeAttr(current.publishedAt)}>{formatDateRu(current.publishedAt)}</time>
+              <a class="text-link" href={`${getSiteData().meta.base}changelog/v${current.version}/`}>
+                Что изменилось <span aria-hidden="true">→</span>
+              </a>
+            </>
+          ) : (
+            <span class="version-chip">Выпуск не опубликован</span>
+          )}
+        </div>
+        <h2 class="section-title" id="download-title">Скачать briskmic для Linux</h2>
+      </div>
+      <div>
+        <p class="section-lead">
+          Для компьютеров x86-64 с PipeWire. На телефоне понадобится приложение для Android.
+        </p>
+        <p class="section-lead" style="margin-top: 6px;">
+          <a class="text-link" href={`${getSiteData().meta.base}docs/install/choose.html#system`}>
+            Как узнать свой дистрибутив и архитектуру <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="download-panel">
+      {catalog.paused && (
+        <div class="android-notice" role="note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 3 2.5 20h19L12 3Z"></path>
+            <path d="M12 9v5M12 17.2v.1"></path>
+          </svg>
+          <span><strong>Загрузки приостановлены.</strong> Файлы временно не выдаются. Руководство и доступные описания выпусков остаются открыты.</span>
+        </div>
+      )}
+      {!catalog.paused && !hasRelease && (
+        <div class="download-notice" role="note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 8v4l2.5 1.5"></path>
+          </svg>
+          <span>
+            <strong>Публичных выпусков пока нет.</strong> Пока можно изучить <a href={`${getSiteData().meta.base}docs/`}>руководство</a>,
+            требования и <a href={`${getSiteData().meta.base}changelog/`}>историю выпусков</a>.
+          </span>
+        </div>
+      )}
+      {!catalog.paused && hasRelease && !androidAvailable && (
+        <div class="android-notice" role="note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 3 2.5 20h19L12 3Z"></path>
+            <path d="M12 9v5M12 17.2v.1"></path>
+          </svg>
+          <span>
+            <strong>Для передачи звука нужны оба приложения.</strong> Публичная сборка для Android пока недоступна —
+            <a href="#android">подробнее о шаге для телефона</a>.
+          </span>
+        </div>
+      )}
+
+      {PACKAGE_DEFINITIONS.map((def) => (
+        <PackageRow
+          def={def}
+          packageSlot={catalog.packages[def.kind]}
+          hasRelease={hasRelease}
+          version={version}
+          base={getSiteData().meta.base}
+          releaseUrl={current?.htmlUrl ?? null}
+        />
+      ))}
+    </div>
+
+    <AndroidStep android={distribution.android} base={getSiteData().meta.base} />
+
+    {anyReady && (
+      <p class="section-lead" style="margin-top: 14px; font-size: 14px;">
+        Ссылки ведут напрямую на файлы GitHub Releases. Сайт не проверяет, сохранился ли файл на вашем устройстве.
+      </p>
+    )}
+  </div>
+</section>

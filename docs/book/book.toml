@@ -1,0 +1,25 @@
+[book]
+title = "briskmic · Руководство пользователя"
+language = "ru"
+src = "src"
+description = "Как установить briskmic, подключить Android к Linux по Wi-Fi или USB, включить микрофон и колонки, проверить звук и устранить неполадки."
+
+[build]
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "coal"
+site-url = "/docs/"
+additional-css = ["theme/briskmic.css"]
+additional-js = ["theme/search.js"]
+
+[output.html.search]
+enable = false
+
+[output.html.playground]
+editable = false
+copyable = true
+
+[output.html.print]
+enable = true

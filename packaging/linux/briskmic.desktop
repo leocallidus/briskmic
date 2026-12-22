@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=briskmic
+Comment=Телефон Android как микрофон и колонки компьютера
+Exec=briskmic
+Icon=briskmic
+Terminal=false
+Categories=AudioVideo;Audio;
+StartupWMClass=briskmic
+StartupNotify=true

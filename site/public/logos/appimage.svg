@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Переносимый файл AppImage">
+  <title>Переносимый файл</title>
+  <rect width="64" height="64" rx="14" fill="#0B1220"/>
+  <rect x="14" y="9" width="36" height="46" rx="7" fill="#172331" stroke="#3B4A5C" stroke-width="2"/>
+  <path d="M32 20v20m0 0-7.5-7.5M32 40l7.5-7.5" fill="none" stroke="#3BFB9A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="46" width="20" height="3" rx="1.5" fill="#74E6C1" opacity="0.85"/>
+</svg>

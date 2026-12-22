@@ -1,0 +1,175 @@
+name: Publish briskmic Pages
+
+run-name: "Pages · ${{ inputs.request_id || github.run_id }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: "Идентификатор запуска"
+        type: string
+        required: false
+  push:
+    paths:
+      - "site/**"
+      - "docs/book/**"
+      - "docs/USER-GUIDE.md"
+      - "docs/USER-GUIDE-EN.md"
+      - "assets/brand/**"
+      - "packaging/linux/**"
+      - ".github/workflows/pages.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: briskmic-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Checkout without stored credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # actions/setup-node v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Check GitHub CLI and slurp support
+        run: |
+          gh version
+          gh api --help | grep -q -- '--slurp'
+
+      - name: Configure Pages metadata
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # actions/configure-pages v6.0.0
+
+      - name: Resolve and verify origin and base path
+        id: site
+        shell: bash
+        env:
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          set -euo pipefail
+          origin="$PAGES_ORIGIN"
+          base_path="$PAGES_BASE_PATH"
+          base_url="$PAGES_BASE_URL"
+          test -n "$origin"
+          test -n "$base_url"
+          case "$origin" in https://*) ;; *) echo "Pages origin должен быть HTTPS: $origin" >&2; exit 1;; esac
+          if [ -z "$base_path" ]; then
+            base="/"
+          else
+            base="/${base_path#/}"
+            base="${base%/}/"
+          fi
+          case "$base" in
+            *//*|*'?'*|*'#'*|*'..'*) echo "Недопустимый base_path: $base" >&2; exit 1;;
+          esac
+          expected="${origin}${base%/}"
+          if [ "$expected" != "${base_url%/}" ]; then
+            echo "base_url ($base_url) не совпадает с origin+base ($expected)" >&2
+            exit 1
+          fi
+          configured_repo="$(node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("site/config/distribution.json","utf8"));process.stdout.write(c.repository||"")')"
+          if [ -n "$configured_repo" ]; then release_repo="$configured_repo"; else release_repo="$GITHUB_REPOSITORY"; fi
+          echo "origin=$origin" >> "$GITHUB_OUTPUT"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "release_repo=$release_repo" >> "$GITHUB_OUTPUT"
+          echo "SITE_ORIGIN=$origin SITE_BASE=$base RELEASE_REPO=$release_repo"
+
+      - name: Install pinned mdBook
+        run: bash site/scripts/install-mdbook.sh
+
+      - name: Install Node dependencies from lock file
+        run: npm --prefix site ci
+
+      - name: Check types, configuration and book sources
+        run: npm --prefix site run check
+
+      - name: Unit tests (fixtures, no network)
+        run: npm --prefix site test
+
+      - name: Build site and book from GitHub Releases
+        env:
+          SITE_ORIGIN: ${{ steps.site.outputs.origin }}
+          SITE_BASE: ${{ steps.site.outputs.base }}
+          RELEASE_REPO: ${{ steps.site.outputs.release_repo }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_HOST: github.com
+        run: npm --prefix site run build
+
+      - name: Verify built static tree
+        run: npm --prefix site run verify
+
+      - name: Install Playwright browsers
+        run: ./site/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+
+      - name: Browser tests on the built production static files
+        run: npm --prefix site run test:e2e
+
+      - name: Production guard (no fixtures, no local origin, no leaked files)
+        run: npm --prefix site run verify:production
+
+      - name: Upload verified site/dist only
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # actions/upload-pages-artifact v5.0.1
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified artifact to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # actions/deploy-pages v5.0.1
+
+  smoke:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout smoke script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Anonymous HTTP checks of the published URL
+        env:
+          SITE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          test -n "$SITE_URL"
+          {
+            echo "## Публикация briskmic"
+            echo "- URL запуска: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "- Коммит: ${{ github.sha }}"
+            echo "- Опубликованный адрес: $SITE_URL"
+            echo ""
+            echo '```text'
+            python3 site/scripts/smoke-public.py "$SITE_URL"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"

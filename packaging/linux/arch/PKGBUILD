@@ -1,0 +1,30 @@
+# Maintainer: briskmic project
+# Update pkgver/pkgrel via environment from packaging/linux/build-packages.sh or
+# edit these defaults together with Cargo.toml when preparing a release.
+pkgname=briskmic
+pkgver="${BRISKMIC_VERSION:-0.1.0}"
+pkgrel="${BRISKMIC_PKGREL:-1}"
+pkgdesc="Android phone as a microphone and speakers for Linux (PipeWire)"
+arch=('x86_64')
+license=('Custom')
+depends=('glibc' 'libgcc' 'libpipewire')
+optdepends=(
+  'pipewire: running PipeWire server for audio routes'
+  'wireplumber: PipeWire session manager'
+  'android-tools: USB with ADB transport'
+  'xdg-desktop-portal: Wayland global shortcuts'
+  'libsecret: Secret Service storage for saved pairs'
+)
+options=(!strip !debug)
+source=()
+noextract=()
+sha256sums=()
+
+package() {
+  if [[ -z "${BRISKMIC_STAGE_DIR:-}" || ! -d "$BRISKMIC_STAGE_DIR/usr" ]]; then
+    echo "Не задан BRISKMIC_STAGE_DIR с подготовленным деревом usr/" >&2
+    exit 1
+  fi
+  install -d "$pkgdir/usr"
+  cp -a "$BRISKMIC_STAGE_DIR/usr/." "$pkgdir/usr/"
+}

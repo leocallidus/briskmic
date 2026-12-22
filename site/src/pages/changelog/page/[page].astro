@@ -1,0 +1,63 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro'
+import ReleaseEntry from '../../../components/ReleaseEntry.astro'
+import { paginateReleases } from '../../../lib/changelog'
+import { getSiteData } from '../../../lib/site-data'
+import { changelogPage } from '../../../lib/routes'
+
+export function getStaticPaths() {
+  const { catalog } = getSiteData()
+  const totalPages = Math.max(1, Math.ceil(catalog.entries.length / 20))
+  const paths = []
+  for (let page = 2; page <= totalPages; page += 1) {
+    paths.push({ params: { page: String(page) }, props: { page } })
+  }
+  return paths
+}
+
+const { page } = Astro.props
+const { catalog, meta } = getSiteData()
+const { items, totalPages } = paginateReleases(catalog.entries, page)
+---
+
+<SiteLayout
+  title={`Журнал изменений · страница ${page} · briskmic`}
+  description={`Страница ${page} архива стабильных выпусков briskmic.`}
+  canonicalPath={`changelog/page/${page}/`}
+  active="changes"
+>
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Навигационная цепочка">
+        <a href={meta.base}>Главная</a>
+        <span aria-hidden="true">/</span>
+        <a href={`${meta.base}changelog/`}>Журнал изменений</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Страница {page}</span>
+      </nav>
+      <h1>Журнал изменений</h1>
+      <p>Страница {page} из {totalPages}. Даты указаны по UTC.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 8px;">
+    <div class="container">
+      <div class="changelog-list">
+        {items.map((note) => (
+          <ReleaseEntry note={note} currentId={catalog.currentId} base={meta.base} />
+        ))}
+      </div>
+      <nav class="pagination" aria-label="Страницы журнала">
+        <a class="btn btn-outline" href={changelogPage(meta.base, page - 1)}><span aria-hidden="true">←</span> Новее</a>
+        <p class="mono" style="margin: 0; color: var(--muted); font-size: 13px;">Страница {page} из {totalPages}</p>
+        <div>
+          {page < totalPages ? (
+            <a class="btn btn-outline" href={changelogPage(meta.base, page + 1)}>Старее <span aria-hidden="true">→</span></a>
+          ) : (
+            <span></span>
+          )}
+        </div>
+      </nav>
+    </div>
+  </section>
+</SiteLayout>

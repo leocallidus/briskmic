@@ -1,0 +1,42 @@
+[
+  {
+    "id": 14001,
+    "name": "briskmic-1.4.0-1-x86_64.pkg.tar.zst",
+    "label": "",
+    "state": "uploaded",
+    "size": 2516582,
+    "content_type": "application/octet-stream",
+    "browser_download_url": "https://github.com/example/briskmic-fixture/releases/download/v1.4.0/briskmic-1.4.0-1-x86_64.pkg.tar.zst",
+    "digest": "sha256:a5e8af0edf16cfe83b9a339a5241efad34956957b7da910d346f66b498aeb145"
+  },
+  {
+    "id": 14002,
+    "name": "briskmic_1.4.0-1_amd64.deb",
+    "label": "",
+    "state": "uploaded",
+    "size": 3145728,
+    "content_type": "application/octet-stream",
+    "browser_download_url": "https://github.com/example/briskmic-fixture/releases/download/v1.4.0/briskmic_1.4.0-1_amd64.deb",
+    "digest": "sha256:0321bcf881d6c2c97ec307d48097749e62d56b9765ace156485cabadfe8fda4d"
+  },
+  {
+    "id": 14003,
+    "name": "briskmic-1.4.0-1.x86_64.rpm",
+    "label": "",
+    "state": "uploaded",
+    "size": 2935012,
+    "content_type": "application/octet-stream",
+    "browser_download_url": "https://github.com/example/briskmic-fixture/releases/download/v1.4.0/briskmic-1.4.0-1.x86_64.rpm",
+    "digest": "sha256:aa1ebf04ba7ec82937250f8660eb12d1610592a3e4320faf206f9f643adc90bb"
+  },
+  {
+    "id": 14004,
+    "name": "briskmic-1.4.0-x86_64.AppImage",
+    "label": "",
+    "state": "uploaded",
+    "size": 2202009,
+    "content_type": "application/octet-stream",
+    "browser_download_url": "https://github.com/example/briskmic-fixture/releases/download/v1.4.0/briskmic-1.4.0-x86_64.AppImage",
+    "digest": "sha256:2d6e95018148e2cc00e2c60e3c3a48f73a014955bd460d4a67641f2447181ccb"
+  }
+]

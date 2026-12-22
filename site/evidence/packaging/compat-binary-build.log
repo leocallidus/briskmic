@@ -1,0 +1,6 @@
+cargo-zigbuild 0.25.1
+0.14.1
+[compat] сборка briskmic для x86_64-unknown-linux-gnu.2.31 (glibc 2.31), Cargo.lock зафиксирован
+warning: bm-linux@0.1.0: zig: error: version '.2.31' in target triple 'x86_64-unknown-linux-gnu.2.31' is invalid
+    Finished `release` profile [optimized] target(s) in 0.32s
+[compat] максимальная требуемая версия glibc: 2.30 (цель <= 2.31)

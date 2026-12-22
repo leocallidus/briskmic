@@ -1,0 +1,22 @@
+[package]
+name = "bm-linux"
+version.workspace=true
+edition.workspace=true
+rust-version.workspace=true
+
+[dependencies]
+bm-session.workspace=true
+bm-domain.workspace=true
+bm-audio.workspace=true
+bm-desktop-common.workspace=true
+bm-network.workspace=true
+bm-profiles.workspace=true
+anyhow.workspace=true
+mdns-sd="0.23"
+if-addrs="0.15"
+bm-transport.workspace=true
+bm-wire.workspace=true
+zeroize="1"
+[build-dependencies]
+cc="1"
+pkg-config="0.3"

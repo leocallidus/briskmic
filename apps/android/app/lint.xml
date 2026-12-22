@@ -1,0 +1,10 @@
+<lint>
+    <!-- Versions are deliberately pinned by docs/AI-AGENT-HANDOFF.md; BOM
+         2026.12.00 requires SDK 37.1 in this environment. -->
+    <issue id="AndroidGradlePluginVersion" severity="ignore"/>
+    <issue id="GradleDependency" severity="ignore"/>
+    <!-- P0 ships one ABI: Android arm64-v8a. -->
+    <issue id="ChromeOsAbiSupport" severity="ignore"/>
+    <!-- Adaptive icon XML stays in mipmap-anydpi-v26 for the platform loader. -->
+    <issue id="ObsoleteSdkInt" severity="ignore"/>
+</lint>

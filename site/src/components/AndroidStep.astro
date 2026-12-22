@@ -1,0 +1,50 @@
+---
+import type { AndroidClientConfig } from '../lib/types'
+
+interface Props {
+  android: AndroidClientConfig
+  base: string
+}
+
+const { android, base } = Astro.props
+const available = android.status === 'available' && android.verified && Boolean(android.url)
+const guideHref = `${base}docs/install/android.html`
+---
+
+<aside class="android-step" id="android" aria-labelledby="android-title">
+  <div class="android-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="3" width="12" height="18" rx="3"></rect>
+      <path d="M10 6h4"></path>
+      <path d="M10.5 17.5h3"></path>
+    </svg>
+  </div>
+  <div>
+    <h3 id="android-title">Теперь установите briskmic на телефон</h3>
+    <p class="mono">Android {android.minAndroid}+ · {android.abi}</p>
+    {available ? (
+      <>
+        <p>
+          Публичная сборка для Android подтверждена. Установите приложение на телефон, затем откройте briskmic на обоих
+          устройствах и выберите одинаковый способ связи.
+        </p>
+        <p>Источник: {android.source}.</p>
+      </>
+    ) : (
+      <>
+        <p>Публичная сборка для Android пока недоступна. Для передачи звука нужны оба приложения.</p>
+        <p>
+          Отладочные и неподписанные сборки не публикуются. Подтверждённый подписанный источник появится здесь, когда
+          будет готов к выпуску.
+        </p>
+      </>
+    )}
+  </div>
+  <div>
+    {available ? (
+      <a class="btn btn-outline android-link" href={android.url ?? undefined} rel="noopener noreferrer">Получить приложение для Android</a>
+    ) : (
+      <a class="btn btn-outline android-link" href={guideHref}>Инструкция для Android</a>
+    )}
+  </div>
+</aside>

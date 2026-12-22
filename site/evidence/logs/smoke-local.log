@@ -1,0 +1,19 @@
+200 http://127.0.0.1:4173/briskmic/ (44627 байт)
+200 http://127.0.0.1:4173/briskmic/changelog/ (11423 байт)
+200 http://127.0.0.1:4173/briskmic/credits/ (12304 байт)
+200 http://127.0.0.1:4173/briskmic/docs/ (26222 байт)
+200 http://127.0.0.1:4173/briskmic/docs/quick-start.html (29213 байт)
+200 http://127.0.0.1:4173/briskmic/docs/install/arch.html (27351 байт)
+200 http://127.0.0.1:4173/briskmic/docs/install/deb.html (27341 байт)
+200 http://127.0.0.1:4173/briskmic/docs/install/rpm.html (26588 байт)
+200 http://127.0.0.1:4173/briskmic/docs/install/appimage.html (28039 байт)
+200 http://127.0.0.1:4173/briskmic/docs/install/android.html (27610 байт)
+200 http://127.0.0.1:4173/briskmic/docs/search-index.json (155242 байт)
+404 http://127.0.0.1:4173/briskmic/docs/missing-page-for-check.html
+строк форматов на главной: 4
+локальная проверка: скачивание arch пропущено (SMOKE_TEST_LOCAL=1)
+локальная проверка: скачивание deb пропущено (SMOKE_TEST_LOCAL=1)
+локальная проверка: скачивание rpm пропущено (SMOKE_TEST_LOCAL=1)
+локальная проверка: скачивание appimage пропущено (SMOKE_TEST_LOCAL=1)
+
+SMOKE OK

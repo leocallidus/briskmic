@@ -1,0 +1,22 @@
+[build] mdBook собран в dist/docs
+[build] готово за 1208 мс; глав=25, разделов поиска=160, URL в sitemap=28
+[build] журнал исключений:
+  - Выдача приостановлена настройкой downloadsPaused
+[build] выход: <project>/site/dist
+--- verify:production ---
+npm notice run briskmic-site@1.0.0 verify:production
+npm notice run tsx scripts/verify-production.ts
+[verify] OK: файлов=77, HTML=33, глав=25, разделов поиска=160, sitemap=28
+--- e2e chromium on paused production build ---
+  ✓  13 [chromium] › tests/e2e/navigation.spec.ts:122:1 › E03: «Колонки» → USB без отладки → предупреждение о трафике → плеер (486ms)
+  -  14 [chromium] › tests/e2e/navigation.spec.ts:147:1 › E05: журнал → старая версия → соседняя версия → явная текущая загрузка
+  ✓  15 [chromium] › tests/e2e/navigation.spec.ts:178:1 › E08: неизвестный глубокий адрес даёт 404 со стилями и рабочей навигацией (501ms)
+  -  16 [chromium] › tests/e2e/navigation.spec.ts:199:1 › Страница версии и архив содержат безопасно отрисованную разметку, даты UTC и соседние ссылки
+  ✓  17 [chromium] › tests/e2e/production.spec.ts:8:1 › Главная соответствует единому снимку каталога (fixture, github или offline) (916ms)
+  ✓  18 [chromium] › tests/e2e/production.spec.ts:76:1 › Архив и главы установки книги согласованы с каталогом и не выдают закрытые файлы (5.6s)
+  ✓  19 [chromium] › tests/e2e/search.spec.ts:17:1 › E04: поиск по книге загружает индекс только при открытии, находит «микрофон», переходит и переживает перезагрузку (1.5s)
+  ✓  20 [chromium] › tests/e2e/search.spec.ts:48:1 › Поиск: шесть запросов §10.6, регистр, ё, дефис, префикс, пустой запрос, Escape и возврат фокуса (3.3s)
+  ✓  21 [chromium] › tests/e2e/search.spec.ts:92:1 › Поиск: ошибка загрузки индекса не молчит и предлагает оглавление (716ms)
+
+  4 skipped
+  17 passed (42.1s)

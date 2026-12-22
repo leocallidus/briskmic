@@ -1,0 +1,17 @@
+[package]
+name="bm-android"
+version.workspace=true
+edition.workspace=true
+rust-version.workspace=true
+
+[dependencies]
+bm-session.workspace=true
+bm-domain.workspace=true
+bm-network.workspace=true
+bm-profiles.workspace=true
+bm-history.workspace=true
+serde_json.workspace=true
+jni="0.21"
+[lib]
+name="briskmic"
+crate-type=["cdylib"]

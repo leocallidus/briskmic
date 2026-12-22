@@ -1,0 +1,60 @@
+---
+import { DEFAULT_LOCALE, t } from '../lib/i18n'
+
+interface Props {
+  base: string
+  repository?: string
+  active?: string
+}
+const { base, repository = '', active = '' } = Astro.props
+const nav = [
+  { key: 'download', label: t(DEFAULT_LOCALE, 'nav.download'), href: `${base}#download` },
+  { key: 'connect', label: t(DEFAULT_LOCALE, 'nav.connect'), href: `${base}#connect` },
+  { key: 'changes', label: t(DEFAULT_LOCALE, 'nav.changes'), href: `${base}changelog/` },
+  { key: 'guide', label: t(DEFAULT_LOCALE, 'nav.guide'), href: `${base}docs/` },
+]
+---
+
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href={base} aria-label="briskmic — на главную">
+      <img src={`${base}brand/briskmic.svg`} alt="" width="36" height="36" />
+      <span class="brand-name">briskmic</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Основная навигация">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={active === item.key ? 'page' : undefined}>{item.label}</a>
+      ))}
+      {repository && (
+        <a href={`https://github.com/${repository}`} rel="noopener noreferrer">GitHub</a>
+      )}
+    </nav>
+
+    <a class="btn btn-small header-download" href={`${base}#download`}>Скачать</a>
+
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label={t(DEFAULT_LOCALE, 'nav.themeToggle')} title={t(DEFAULT_LOCALE, 'nav.themeToggle')}>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+        </svg>
+      </button>
+
+      <details class="mobile-menu">
+        <summary aria-label="Открыть меню">Меню</summary>
+        <nav class="menu-panel" aria-label="Мобильная навигация">
+          {nav.map((item) => (
+            <a href={item.href} aria-current={active === item.key ? 'page' : undefined}>{item.label}</a>
+          ))}
+          {repository && (
+            <a href={`https://github.com/${repository}`} rel="noopener noreferrer">GitHub</a>
+          )}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,20 @@
+clean copy: /tmp/opencode/briskmic-clean
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+- 16 hints
+
+[check] OK: глав=25, знаков=5, конфигурация и книга согласованы
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 202.834004
+[build] журнал исключений:
+  - Релиз v1.5.0-rc.1 не включён: черновик, предварительный выпуск или недопустимые метаданные
+  - Релиз v1.4.1 не включён: черновик, предварительный выпуск или недопустимые метаданные
+  - Релиз nightly не включён: черновик, предварительный выпуск или недопустимые метаданные
+[build] выход: /tmp/opencode/briskmic-clean/site/dist
+npm notice run briskmic-site@1.0.0 verify
+npm notice run tsx scripts/verify.ts
+[verify] OK: файлов=79, HTML=35, глав=25, разделов поиска=160, sitemap=30

@@ -1,0 +1,32 @@
+{
+  "name": "briskmic-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "check": "tsx scripts/check.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "build:fixture": "tsx scripts/build.ts --mode fixture",
+    "build": "tsx scripts/build.ts --mode production",
+    "verify": "tsx scripts/verify.ts",
+    "verify:production": "tsx scripts/verify-production.ts",
+    "preview": "tsx scripts/preview.ts",
+    "test:e2e": "tsx scripts/run-e2e.ts",
+    "test:scenarios": "tsx scripts/test-scenarios.ts"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.10.1",
+    "cheerio": "1.2.0",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3"
+  }
+}

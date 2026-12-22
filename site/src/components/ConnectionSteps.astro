@@ -1,0 +1,60 @@
+---
+import { getSiteData } from '../lib/site-data'
+const base = getSiteData().meta.base
+---
+
+<section class="section" id="connect" aria-labelledby="connect-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="connect-title">Первое подключение</h2>
+      </div>
+      <p class="section-lead">
+        На компьютере и телефоне нужны приложения briskmic. Соединение создаёт канал, но не запускает звук само.
+      </p>
+    </div>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3>Установите оба приложения</h3>
+        <p>На ПК выберите пакет для своего Linux, на телефоне — приложение для Android 10+.</p>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3>Создайте пару</h3>
+        <p>
+          На ПК нажмите «Получить код», на телефоне введите восемь цифр и подтвердите пару на компьютере.
+          <a href={`${base}docs/connect/pair.html`}>Как создать пару</a>
+        </p>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3>Включите звук</h3>
+        <p>
+          После состояния «Подключено · звук выключен» запустите микрофон на телефоне или выберите
+          <code class="mono">briskmic Speakers</code> в плеере.
+          <a href={`${base}docs/quick-start.html`}>Быстрый старт</a>
+        </p>
+      </li>
+    </ol>
+
+    <div class="connect-links">
+      <a class="connect-link" href={`${base}docs/connect/wifi.html`}>
+        <strong>Wi-Fi и локальная сеть</strong>
+        <span>Одна сеть, разрешение локальной сети на Android 17 и ручной адрес при необходимости.</span>
+        <span class="ext">Как подключить по Wi-Fi →</span>
+      </a>
+      <a class="connect-link" href={`${base}docs/connect/usb-network.html`}>
+        <strong>USB без отладки</strong>
+        <span>Кабель данных и USB-модем, включённый вручную. ADB не нужен; возможен расход мобильного трафика.</span>
+        <span class="ext">Как подключить по кабелю →</span>
+      </a>
+      <a class="connect-link" href={`${base}docs/connect/adb.html`}>
+        <strong>USB с отладкой и ADB</strong>
+        <span>Нужны Android SDK Platform Tools, отладка по USB и доверие только своему ПК.</span>
+        <span class="ext">Как настроить ADB →</span>
+      </a>
+    </div>
+  </div>
+</section>

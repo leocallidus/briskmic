@@ -1,0 +1,13 @@
+[package]
+name = "bm-desktop-common"
+version.workspace=true
+edition.workspace=true
+rust-version.workspace=true
+
+[dependencies]
+bm-domain.workspace=true
+anyhow.workspace=true
+serde.workspace=true
+serde_json.workspace=true
+mdns-sd="0.23"
+if-addrs="0.15"

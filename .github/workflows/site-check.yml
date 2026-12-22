@@ -1,0 +1,62 @@
+name: Check briskmic site
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        base: ["/briskmic/", "/"]
+    steps:
+      - name: Checkout without stored credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # actions/setup-node v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install pinned mdBook
+        run: bash site/scripts/install-mdbook.sh
+
+      - name: Install Node dependencies from lock file
+        run: npm --prefix site ci
+
+      - name: Check types, configuration and book sources
+        run: npm --prefix site run check
+
+      - name: Unit tests (fixtures, no network)
+        run: npm --prefix site test
+
+      - name: Install Playwright browsers
+        run: ./site/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+
+      - name: Build fixture site
+        env:
+          SITE_ORIGIN: http://127.0.0.1:4173
+          SITE_BASE: ${{ matrix.base }}
+        run: npm --prefix site run build:fixture
+
+      - name: Verify built static tree
+        run: npm --prefix site run verify
+
+      - name: Browser scenarios on built files
+        env:
+          SITE_ORIGIN: http://127.0.0.1:4173
+          SITE_BASE: ${{ matrix.base }}
+        run: npm --prefix site run test:e2e
+
+      - name: Removal, pause and production-guard scenarios
+        if: matrix.base == '/briskmic/'
+        run: npm --prefix site run test:scenarios

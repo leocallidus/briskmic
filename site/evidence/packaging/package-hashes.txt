@@ -1,0 +1,13 @@
+# Локальные кандидаты пакетов briskmic 0.1.0 (22.12.2026), не опубликованы
+# Бинарник: 13a69388cd6038524d160a1e33e9c7660ad7d877b3fc7d263f36734bb49d0904  briskmic (23262816 байт)
+# Максимальная GLIBC: GLIBC_2.30
+## packaging/linux/out/0.1.0-1
+3d16a8a8efee89e001c9c826ccedc4e2fc1999d9ab38180594e710b0b34c8c38  briskmic-0.1.0-1-x86_64.pkg.tar.zst  8892532 байт
+83edb01471b1d4d55889173f0c1164d00544dd764f6c9e52ac81abbcebd2a3d2  briskmic_0.1.0-1_amd64.deb  6466572 байт
+d983c91d801563d2d88538629624666641c3f7969c4b666b36bf25b254e1d3c8  briskmic-0.1.0-1.x86_64.rpm  7056827 байт
+a2d563bb21e9e49007305b422a413ff4310157acc5bd61c91af834f4dbf41c44  briskmic-0.1.0-x86_64.AppImage  9525752 байт
+## packaging/linux/out/0.1.0-2
+2039a45d375447fe0d6ddc537b4d48a5a73611043c4ac46be75d70934e6ed0cb  briskmic-0.1.0-2-x86_64.pkg.tar.zst  8892542 байт
+e2330eb6b24dc9fd5c0937447f05147e7b5ddbfcd361c5ab1ca3b3e51680d116  briskmic_0.1.0-2_amd64.deb  6466724 байт
+327200af72e14fab3aeeb90972df90d96bc9ae271bf0bf6914afc03b5a0131c2  briskmic-0.1.0-2.x86_64.rpm  7056827 байт
+a0d7a0fb472e54541c332be7d0b5c23824edfaf6a9ac3e6d858518737aa09182  briskmic-0.1.0-x86_64.AppImage  9525752 байт

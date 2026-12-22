@@ -1,0 +1,82 @@
+npm notice run briskmic-site@1.0.0 check
+npm notice run tsx scripts/check.ts
+18:56:33 [types] Generated 71ms
+18:56:33 [check] Getting diagnostics for Astro files in <project>/site...
+[96msrc/lib/config.ts[0m:[93m4[0m:[93m3[0m - [93mwarning[0m[90m ts(6196): [0m'AndroidClientConfig' is declared but never used.
+
+[7m4[0m   AndroidClientConfig,
+[7m [0m [93m  ~~~~~~~~~~~~~~~~~~~[0m
+
+[96msrc/lib/releases.ts[0m:[93m359[0m:[93m14[0m - [93mwarning[0m[90m ts(80007): [0m'await' has no effect on the type of this expression.
+
+[7m359[0m       next = await closePackage(next, kind, `целостность ${slot.name} не подтверждена (размер или SHA-256 не совпали)`)
+[7m   [0m [93m             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[96msrc/lib/site-data.ts[0m:[93m2[0m:[93m1[0m - [93mwarning[0m[90m ts(6133): [0m'resolve' is declared but its value is never read.
+
+[7m2[0m import { resolve } from 'node:path'
+[7m [0m [93m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[96mscripts/lib/verify.ts[0m:[93m246[0m:[93m9[0m - [93mwarning[0m[90m ts(6133): [0m'compatibility' is declared but its value is never read.
+
+[7m246[0m   const compatibility = validateCompatibilityConfig(readJson(SITE_ROOT, 'config/compatibility.json'))
+[7m   [0m [93m        ~~~~~~~~~~~~~[0m
+[96mscripts/lib/verify.ts[0m:[93m94[0m:[93m10[0m - [93mwarning[0m[90m ts(6133): [0m'resolveTarget' is declared but its value is never read.
+
+[7m94[0m function resolveTarget(relFile: string, pathPart: string, base: string): string | null {
+[7m  [0m [93m         ~~~~~~~~~~~~~[0m
+[96mscripts/lib/verify.ts[0m:[93m89[0m:[93m10[0m - [93mwarning[0m[90m ts(6133): [0m'stripBaseFromUrlPath' is declared but its value is never read.
+
+[7m89[0m function stripBaseFromUrlPath(urlPath: string, base: string): string | null {
+[7m  [0m [93m         ~~~~~~~~~~~~~~~~~~~~[0m
+[96mscripts/lib/verify.ts[0m:[93m27[0m:[93m1[0m - [93mwarning[0m[90m ts(6133): [0m'paginateReleases' is declared but its value is never read.
+
+[7m27[0m import { paginateReleases } from '../../src/lib/changelog'
+[7m  [0m [93m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96mscripts/lib/verify.ts[0m:[93m26[0m:[93m24[0m - [93mwarning[0m[90m ts(6196): [0m'PackageKind' is declared but never used.
+
+[7m26[0m import type { Catalog, PackageKind, PackageSlot } from '../../src/lib/types'
+[7m  [0m [93m                       ~~~~~~~~~~~[0m
+[96mscripts/lib/verify.ts[0m:[93m15[0m:[93m3[0m - [93mwarning[0m[90m ts(6133): [0m'packageDefinition' is declared but its value is never read.
+
+[7m15[0m   packageDefinition,
+[7m  [0m [93m  ~~~~~~~~~~~~~~~~~[0m
+[96mscripts/lib/verify.ts[0m:[93m4[0m:[93m53[0m - [93mwarning[0m[90m ts(6133): [0m'validateReleaseHtmlUrl' is declared but its value is never read.
+
+[7m4[0m import { assertCatalogInvariants, validateAssetUrl, validateReleaseHtmlUrl } from '../../src/lib/catalog'
+[7m [0m [93m                                                    ~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[96mtests/catalog.test.ts[0m:[93m14[0m:[93m29[0m - [93mwarning[0m[90m ts(6133): [0m'Catalog' is declared but its value is never read.
+
+[7m14[0m import { CatalogError, type Catalog, type PackageSlot } from '../src/lib/types'
+[7m  [0m [93m                            ~~~~~~~[0m
+
+[96mtests/e2e/accessibility.spec.ts[0m:[93m5[0m:[93m78[0m - [93mwarning[0m[90m ts(6133): [0m'readySlot' is declared but its value is never read.
+
+[7m5[0m import { basePath, currentVersion, isFixtureCatalog, originUrl, readCatalog, readySlot, siteRoot } from './helpers'
+[7m [0m [93m                                                                             ~~~~~~~~~[0m
+[96mtests/e2e/accessibility.spec.ts[0m:[93m5[0m:[93m36[0m - [93mwarning[0m[90m ts(6133): [0m'isFixtureCatalog' is declared but its value is never read.
+
+[7m5[0m import { basePath, currentVersion, isFixtureCatalog, originUrl, readCatalog, readySlot, siteRoot } from './helpers'
+[7m [0m [93m                                   ~~~~~~~~~~~~~~~~[0m
+
+[96mtests/e2e/motion.spec.ts[0m:[93m2[0m:[93m20[0m - [93mwarning[0m[90m ts(6133): [0m'readMeta' is declared but its value is never read.
+
+[7m2[0m import { basePath, readMeta } from './helpers'
+[7m [0m [93m                   ~~~~~~~~[0m
+
+[96mtests/e2e/production.spec.ts[0m:[93m80[0m:[93m9[0m - [93mwarning[0m[90m ts(6133): [0m'meta' is declared but its value is never read.
+
+[7m80[0m   const meta = readMeta()
+[7m  [0m [93m        ~~~~[0m
+[96mtests/e2e/production.spec.ts[0m:[93m32[0m:[93m11[0m - [93mwarning[0m[90m ts(6133): [0m'rowLinks' is declared but its value is never read.
+
+[7m32[0m     const rowLinks = await row.locator('a[href]').evaluateAll((els) => els.map((el) => el.getAttribute('href') ?? ''))
+[7m  [0m [93m          ~~~~~~~~[0m
+
+Result (56 files): 
+- 0 errors
+- 0 warnings
+- 16 hints
+
+[check] OK: глав=25, знаков=5, конфигурация и книга согласованы

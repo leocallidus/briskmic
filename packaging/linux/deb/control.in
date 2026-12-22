@@ -1,0 +1,13 @@
+Package: briskmic
+Version: @VERSION@-@REVISION@
+Section: sound
+Priority: optional
+Architecture: amd64
+Installed-Size: @INSTALLED_SIZE@
+Depends: libc6 (>= 2.31), libgcc-s1, libpipewire-0.3-0 | libpipewire-0.3-0t64
+Recommends: pipewire, wireplumber
+Suggests: android-sdk-platform-tools, libsecret-tools, xdg-desktop-portal
+Maintainer: briskmic maintainers <maintainers@briskmic.invalid>
+Description: Android phone as microphone and speakers for Linux
+ briskmic links an Android phone with a Linux computer over Wi-Fi or USB
+ and exposes briskmic Microphone and briskmic Speakers through PipeWire.

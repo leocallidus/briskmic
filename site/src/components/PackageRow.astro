@@ -1,0 +1,132 @@
+---
+import type { PackageDefinition } from '../lib/presentation'
+import {
+  formatBytesExact,
+  formatBytesMiB,
+  unavailableDetail,
+  unavailableTitle,
+} from '../lib/presentation'
+import type { PackageSlot } from '../lib/types'
+
+interface Props {
+  def: PackageDefinition
+  packageSlot: PackageSlot
+  hasRelease: boolean
+  version: string | null
+  base: string
+  releaseUrl: string | null
+}
+
+const { def, packageSlot: slot, hasRelease, version, base, releaseUrl } = Astro.props
+const guideHref = `${base}${def.guidePath}`
+const ready = slot.state === 'ready'
+const copyId = `sha-${def.kind}`
+const copyStatusId = `copy-status-${def.kind}`
+---
+
+<article class="package-row" id={def.anchor} data-package={def.kind} data-state={slot.state}>
+  <div class="package-logos">
+    {def.logos.map((logo) => (
+      <span class="logo-plate">
+        <img
+          class={logo.className}
+          src={`${base}${logo.src}`}
+          alt=""
+          width="36"
+          height="36"
+          decoding="async"
+        />
+      </span>
+    ))}
+  </div>
+
+  <div class="package-main">
+    <div class="package-head">
+      <div class="package-title-block">
+        <h3 class="package-title">{def.title}</h3>
+        <p class="package-meta">
+          <span>{def.formatLabel}</span>
+          <span aria-hidden="true"> · </span>
+          <span>{ready ? slot.arch : def.archLabel}</span>
+          {ready && (
+            <>
+              <span aria-hidden="true"> · </span>
+              <span>{formatBytesMiB(slot.bytes)}</span>
+            </>
+          )}
+        </p>
+        {def.note && <p class="package-note">{def.note}</p>}
+      </div>
+
+      <div class="package-actions">
+        {ready ? (
+          <>
+            <a
+              class="btn-download"
+              href={slot.url}
+              aria-label={`${def.actionLabel} для ${def.title}, архитектура ${slot.arch}, версия ${version ?? ''}`}
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"></path>
+                <path d="m7 11 5 5 5-5"></path>
+                <path d="M4 20h16"></path>
+              </svg>
+              {def.actionLabel}
+            </a>
+            <a class="guide-link" href={guideHref} aria-label={`${def.guideLabel} для ${def.title}`}>{def.guideLabel}</a>
+          </>
+        ) : (
+          <>
+            <div class="status-box">
+              <span class="status-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v6"></path>
+                  <path d="M12 16.5v.1"></path>
+                </svg>
+                Недоступно
+              </span>
+              <p class="status-title">{unavailableTitle(def.kind, slot, hasRelease)}</p>
+              <p class="status-detail">{unavailableDetail(slot, hasRelease)}</p>
+            </div>
+            <a class="guide-link" href={guideHref} aria-label={`${def.guideLabel} для ${def.title}`}>{def.guideLabel}</a>
+          </>
+        )}
+      </div>
+    </div>
+
+    {ready && (
+      <details class="package-details">
+        <summary>Имя файла и SHA-256</summary>
+        <div class="details-body">
+          <div class="detail-block">
+            <span class="detail-label">Имя файла</span>
+            <p class="detail-value" id={`filename-${def.kind}`}>{slot.name}</p>
+          </div>
+          <div class="detail-block">
+            <span class="detail-label">Размер файла</span>
+            <p class="detail-value">{formatBytesExact(slot.bytes)} · {formatBytesMiB(slot.bytes)}</p>
+          </div>
+          <div class="detail-block">
+            <span class="detail-label">SHA-256</span>
+            <div class="checksum-row">
+              <code class="detail-value checksum-value" id={copyId}>{slot.sha256}</code>
+              <button
+                class="copy-btn"
+                type="button"
+                data-copy-target={copyId}
+                data-copy-status={copyStatusId}
+                aria-label={`Скопировать SHA-256 файла ${slot.name}`}
+              >Скопировать</button>
+            </div>
+            <p class="copy-status" id={copyStatusId} role="status" aria-live="polite"></p>
+          </div>
+          <div class="detail-links">
+            <a href={`${base}docs/install/choose.html#checksum`}>Как проверить целостность</a>
+            {releaseUrl && <a href={releaseUrl} rel="noopener noreferrer">Открыть выпуск на GitHub</a>}
+          </div>
+        </div>
+      </details>
+    )}
+  </div>
+</article>

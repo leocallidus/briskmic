@@ -1,0 +1,60 @@
+
+=== Хеши и имена файлов ===
+PASS  SHA256SUMS: <project>/packaging/linux/out/0.1.0-1
+PASS  SHA256SUMS: <project>/packaging/linux/out/0.1.0-2
+PASS  файл существует и не пуст: briskmic-0.1.0-1-x86_64.pkg.tar.zst (8892532 байт)
+PASS  файл существует и не пуст: briskmic_0.1.0-1_amd64.deb (6466572 байт)
+PASS  файл существует и не пуст: briskmic-0.1.0-1.x86_64.rpm (7056827 байт)
+PASS  файл существует и не пуст: briskmic-0.1.0-x86_64.AppImage (9525752 байт)
+PASS  файл существует и не пуст: briskmic-0.1.0-2-x86_64.pkg.tar.zst (8892542 байт)
+PASS  файл существует и не пуст: briskmic_0.1.0-2_amd64.deb (6466724 байт)
+PASS  файл существует и не пуст: briskmic-0.1.0-2.x86_64.rpm (7056827 байт)
+PASS  файл существует и не пуст: briskmic-0.1.0-x86_64.AppImage (9525752 байт)
+
+=== Состав и метаданные (без установки в систему) ===
+NOTE  Официальные образцы Arch/Fedora/Ubuntu/Debian исключают /usr/share/doc при установке (NoExtract/nodocs); наличие документов проверяется по составу пакетов.
+PASS  briskmic-0.1.0-1-x86_64.pkg.tar.zst: нет внутренних отчётов
+PASS  briskmic-0.1.0-1-x86_64.pkg.tar.zst: содержит briskmic
+PASS  briskmic-0.1.0-1-x86_64.pkg.tar.zst: содержит briskmic.desktop
+PASS  briskmic-0.1.0-1-x86_64.pkg.tar.zst: содержит USER-GUIDE.md
+PASS  briskmic-0.1.0-1-x86_64.pkg.tar.zst: содержит значки
+PASS  briskmic_0.1.0-1_amd64.deb: нет внутренних отчётов
+PASS  briskmic_0.1.0-1_amd64.deb: содержит briskmic
+PASS  briskmic_0.1.0-1_amd64.deb: содержит briskmic.desktop
+PASS  briskmic_0.1.0-1_amd64.deb: содержит USER-GUIDE.md
+PASS  briskmic_0.1.0-1_amd64.deb: содержит значки
+PASS  briskmic-0.1.0-1.x86_64.rpm: нет внутренних отчётов
+PASS  briskmic-0.1.0-1.x86_64.rpm: содержит briskmic
+PASS  briskmic-0.1.0-1.x86_64.rpm: содержит briskmic.desktop
+PASS  briskmic-0.1.0-1.x86_64.rpm: содержит USER-GUIDE.md
+PASS  briskmic-0.1.0-1.x86_64.rpm: содержит значки
+PASS  briskmic-0.1.0-x86_64.AppImage: нет внутренних отчётов
+PASS  briskmic-0.1.0-x86_64.AppImage: содержит briskmic
+PASS  briskmic-0.1.0-x86_64.AppImage: содержит briskmic.desktop
+PASS  briskmic-0.1.0-x86_64.AppImage: содержит USER-GUIDE.md
+PASS  briskmic-0.1.0-x86_64.AppImage: содержит значки
+PASS  Arch .PKGINFO: pkgver=0.1.0-1, arch=x86_64
+PASS  DEB control: briskmic 0.1.0-1 amd64
+PASS  RPM header: briskmic 0.1.0 1 x86_64
+
+=== Изолированные контейнеры (podman, без изменений хоста) ===
+--- Arch Linux ---
+arch: install, update 1->2, launch (Xvfb), remove — OK
+PASS  Arch Linux: установка, обновление, запуск, удаление
+--- Debian/Ubuntu (debian13) ---
+debian13: install, launch (Xvfb), update 1->2, remove — OK
+PASS  DEB install/launch/update/remove (debian13)
+--- Debian/Ubuntu (ubuntu2404) ---
+ubuntu2404: install, launch (Xvfb), update 1->2, remove — OK
+PASS  DEB install/launch/update/remove (ubuntu2404)
+--- Fedora 44 ---
+fedora44: install, launch (Xvfb), update 1->2, remove — OK
+PASS  RPM install/launch/update/remove (Fedora 44)
+--- AppImage в Ubuntu 24.04 без FUSE ---
+appimage: без FUSE отказ (код 127), APPIMAGE_EXTRACT_AND_RUN=1 запуск (код 124), замена файла, удаление — OK
+PASS  AppImage: отказ без FUSE, запуск, замена, удаление
+
+=== AppImage на хосте с FUSE (временный HOME, без установки) ===
+PASS  AppImage FUSE-запуск (окно до тайм-аута)
+
+ИТОГ: все проверки пройдены

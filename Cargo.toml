@@ -1,0 +1,34 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/desktop"]
+exclude = ["crates/.old-bm-desktop-common", "crates/.old-bm-windows"]
+default-members = ["apps/desktop"]
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+
+[workspace.dependencies]
+anyhow = "1"
+serde = {version="1",features=["derive"]}
+serde_json = "1"
+tokio = {version="1", features=["rt-multi-thread","macros","time","io-util","net","sync"]}
+crossbeam-queue="0.3"
+bm-domain = {path="crates/bm-domain"}
+bm-wire = {path="crates/bm-wire"}
+bm-audio = {path="crates/bm-audio"}
+bm-metrics = {path="crates/bm-metrics"}
+bm-transport = {path="crates/bm-transport"}
+bm-session = {path="crates/bm-session"}
+bm-linux = {path="crates/bm-linux"}
+bm-desktop-common = {path="crates/bm-desktop-common"}
+bm-windows = {path="crates/bm-windows"}
+bm-network = {path="crates/bm-network"}
+bm-profiles = {path="crates/bm-profiles"}
+bm-history = {path="crates/bm-history"}
+
+[profile.dev]
+debug=0
+[profile.release]
+opt-level=3
+strip="debuginfo"

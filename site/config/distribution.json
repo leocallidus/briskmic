@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository": "leocallidus/briskmic",
+  "downloadsPaused": false,
+  "pinnedVersion": null,
+  "android": {
+    "status": "unavailable",
+    "minAndroid": "10",
+    "abi": "arm64-v8a",
+    "url": null,
+    "source": null,
+    "verified": false
+  },
+  "notes": "Источник выпусков — публичный репозиторий leocallidus/briskmic. Android-клиент подключается после публикации подписанного APK в GitHub Releases."
+}

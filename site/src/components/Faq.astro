@@ -1,0 +1,82 @@
+---
+import { getSiteData } from '../lib/site-data'
+const { meta } = getSiteData()
+const base = meta.base
+---
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="faq-title">Частые вопросы</h2>
+      <p class="section-lead">Короткие ответы со ссылками на нужные главы руководства.</p>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Нужен ли интернет или аккаунт для передачи звука?</summary>
+        <div class="faq-answer">
+          <p>
+            Нет. Приложения работают в локальной сети или по кабелю между вашими устройствами; аккаунт, облако и
+            телеметрия не нужны. Интернет требуется только для скачивания файлов сайта и обновлений.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Можно ли передавать звук по USB без отладки?</summary>
+        <div class="faq-answer">
+          <p>
+            Да, если телефон и кабель поддерживают USB-модем. Включите USB-модем в системных настройках Android вручную;
+            ADB не нужен. Приложение не переключает USB-режим и мобильные данные само.
+          </p>
+          <p>
+            <strong>Перед включением USB-модема:</strong> компьютер может получить доступ к мобильному интернету, и
+            другие программы способны расходовать трафик. Если это нежелательно, отключите мобильные данные на время
+            сеанса.
+          </p>
+          <p><a href={`${base}docs/connect/usb-network.html`}>Как подключить USB без отладки</a></p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Почему после подключения меня не слышно?</summary>
+        <div class="faq-answer">
+          <p>
+            После сопряжения звук выключен — на экране видно «Подключено · звук выключен». На телефоне нажмите
+            «Включить микрофон», разрешите доступ к микрофону и выберите <code class="mono">briskmic Microphone</code> в
+            приложении для звонка.
+          </p>
+          <p><a href={`${base}docs/use/microphone.html`}>Проверить микрофон</a></p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Как выбрать briskmic Microphone или briskmic Speakers в OBS, браузере и плеере?</summary>
+        <div class="faq-answer">
+          <p>
+            В OBS, браузере и программе звонка выберите устройство ввода <code class="mono">briskmic Microphone</code>. В
+            плеере выберите устройство вывода <code class="mono">briskmic Speakers</code>. Системные устройства по
+            умолчанию не меняются.
+          </p>
+          <p>
+            <a href={`${base}docs/use/calls.html`}>Настройка звонков и OBS</a> ·
+            <a href={`${base}docs/use/speakers.html`}>Колонки в плеере</a>
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Почему для моего дистрибутива нет отдельного пакета?</summary>
+        <div class="faq-answer">
+          <p>
+            Сайт предлагает четыре формата для Linux x86-64: пакет Arch <code class="mono">.pkg.tar.zst</code>,
+            <code class="mono">.deb</code> для Debian и Ubuntu, <code class="mono">.rpm</code> для Fedora и
+            <code class="mono">.AppImage</code> для совместимых систем. Другие дистрибутивы и архитектуры в этой
+            поставке не заявлены.
+          </p>
+          <p><a href={`${base}docs/requirements.html`}>Системные требования и совместимость</a></p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,6 @@
+npm notice run briskmic-site@1.0.0 test:scenarios
+npm notice run tsx scripts/test-scenarios.ts
+[scenarios] F13/E09 (удаление версии, файла и обновление заметки): OK
+[scenarios] F14 (verify:production отклоняет fixture): OK
+[scenarios] F15/E09 (приостановка выдачи и offline-сборка): OK
+[scenarios] Обычная fixture-сборка восстановлена

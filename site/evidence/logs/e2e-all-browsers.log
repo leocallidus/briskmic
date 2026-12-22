@@ -1,0 +1,128 @@
+npm notice run briskmic-site@1.0.0 test:e2e
+npm notice run tsx scripts/run-e2e.ts
+[WebServer] (node:362241) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:362253) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 63 tests using 1 worker
+
+(node:362265) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/e2e/accessibility.spec.ts:29:1 › Клавиатура: пропуск к содержимому, радиогруппа, FAQ, мобильное меню и фокус (1.6s)
+  ✓   2 [chromium] › tests/e2e/accessibility.spec.ts:67:1 › Темы: переключение, сохранение, контраст и локальные знаки в обеих темах (2.5s)
+  ✓   3 [chromium] › tests/e2e/accessibility.spec.ts:140:1 › Адаптивность: 320–1920 px, первый экран 390×844 и 1366×768, длинное имя файла и сумма (12.6s)
+  ✓   4 [chromium] › tests/e2e/accessibility.spec.ts:197:1 › E06: без JavaScript работают главная, переключение направления, загрузки, история, книга и глубокая глава (636ms)
+[budget] {
+  jsGzip: 1609,
+  cssGzip: 7622,
+  total: 52431,
+  assets: [
+    'brand/briskmic.svg',
+    'brand/briskmic-32.png',
+    'brand/briskmic-128.png',
+    '_astro/SiteLayout.CX0FQfWs.css',
+    'logos/arch.svg',
+    'logos/debian.svg',
+    'logos/ubuntu.svg',
+    'logos/fedora.png',
+    'logos/appimage.svg'
+  ]
+}
+  ✓   5 [chromium] › tests/e2e/accessibility.spec.ts:236:1 › E10 и бюджет: нет внешних запросов и API, сайт работает при заблокированной внешней сети (1.4s)
+  ✓   6 [chromium] › tests/e2e/accessibility.spec.ts:301:1 › Структура: один h1, осмысленные заголовки, lang=ru, без сторонних ресурсов (4.3s)
+  ✓   7 [chromium] › tests/e2e/motion.spec.ts:46:1 › A03/A04: два направления, тайминги импульса, конечный статичный кадр, быстрое переключение без звука и загрузок (4.6s)
+  ✓   8 [chromium] › tests/e2e/motion.spec.ts:132:1 › A04: уход за экран завершает сцену статичным кадром, возврат не перезапускает эффект (1.8s)
+  ✓   9 [chromium] › tests/e2e/motion.spec.ts:149:1 › A04/E07: prefers-reduced-motion сразу показывает конечный кадр, отключает движение и не мешает переключению и теме (862ms)
+  ✓  10 [chromium] › tests/e2e/motion.spec.ts:173:1 › A04/E07: смена prefers-reduced-motion в открытой вкладке останавливает движение (285ms)
+  ✓  11 [chromium] › tests/e2e/navigation.spec.ts:15:1 › E01: главная → загрузки → .deb → сумма → скачивание и отказ буфера обмена (1.0s)
+  ✓  12 [chromium] › tests/e2e/navigation.spec.ts:91:1 › E02: каждый формат → своя глава → нужная команда → возврат к своему якорю загрузок (2.5s)
+  ✓  13 [chromium] › tests/e2e/navigation.spec.ts:122:1 › E03: «Колонки» → USB без отладки → предупреждение о трафике → плеер (493ms)
+  ✓  14 [chromium] › tests/e2e/navigation.spec.ts:147:1 › E05: журнал → старая версия → соседняя версия → явная текущая загрузка (620ms)
+  ✓  15 [chromium] › tests/e2e/navigation.spec.ts:178:1 › E08: неизвестный глубокий адрес даёт 404 со стилями и рабочей навигацией (533ms)
+  ✓  16 [chromium] › tests/e2e/navigation.spec.ts:199:1 › Страница версии и архив содержат безопасно отрисованную разметку, даты UTC и соседние ссылки (215ms)
+  ✓  17 [chromium] › tests/e2e/production.spec.ts:8:1 › Главная соответствует единому снимку каталога (fixture, github или offline) (1.2s)
+  ✓  18 [chromium] › tests/e2e/production.spec.ts:76:1 › Архив и главы установки книги согласованы с каталогом и не выдают закрытые файлы (6.2s)
+  ✓  19 [chromium] › tests/e2e/search.spec.ts:17:1 › E04: поиск по книге загружает индекс только при открытии, находит «микрофон», переходит и переживает перезагрузку (1.5s)
+  ✓  20 [chromium] › tests/e2e/search.spec.ts:48:1 › Поиск: шесть запросов §10.6, регистр, ё, дефис, префикс, пустой запрос, Escape и возврат фокуса (3.3s)
+  ✓  21 [chromium] › tests/e2e/search.spec.ts:92:1 › Поиск: ошибка загрузки индекса не молчит и предлагает оглавление (709ms)
+(node:362761) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  22 [firefox] › tests/e2e/accessibility.spec.ts:29:1 › Клавиатура: пропуск к содержимому, радиогруппа, FAQ, мобильное меню и фокус (2.5s)
+  ✓  23 [firefox] › tests/e2e/accessibility.spec.ts:67:1 › Темы: переключение, сохранение, контраст и локальные знаки в обеих темах (2.9s)
+  ✓  24 [firefox] › tests/e2e/accessibility.spec.ts:140:1 › Адаптивность: 320–1920 px, первый экран 390×844 и 1366×768, длинное имя файла и сумма (13.9s)
+  ✓  25 [firefox] › tests/e2e/accessibility.spec.ts:197:1 › E06: без JavaScript работают главная, переключение направления, загрузки, история, книга и глубокая глава (1.2s)
+[budget] {
+  jsGzip: 1609,
+  cssGzip: 7622,
+  total: 52431,
+  assets: [
+    'brand/briskmic.svg',
+    'brand/briskmic-32.png',
+    'brand/briskmic-128.png',
+    '_astro/SiteLayout.CX0FQfWs.css',
+    'logos/arch.svg',
+    'logos/debian.svg',
+    'logos/ubuntu.svg',
+    'logos/fedora.png',
+    'logos/appimage.svg'
+  ]
+}
+  ✓  26 [firefox] › tests/e2e/accessibility.spec.ts:236:1 › E10 и бюджет: нет внешних запросов и API, сайт работает при заблокированной внешней сети (1.7s)
+  ✓  27 [firefox] › tests/e2e/accessibility.spec.ts:301:1 › Структура: один h1, осмысленные заголовки, lang=ru, без сторонних ресурсов (4.8s)
+  ✓  28 [firefox] › tests/e2e/motion.spec.ts:46:1 › A03/A04: два направления, тайминги импульса, конечный статичный кадр, быстрое переключение без звука и загрузок (4.3s)
+  ✓  29 [firefox] › tests/e2e/motion.spec.ts:132:1 › A04: уход за экран завершает сцену статичным кадром, возврат не перезапускает эффект (1.2s)
+  ✓  30 [firefox] › tests/e2e/motion.spec.ts:149:1 › A04/E07: prefers-reduced-motion сразу показывает конечный кадр, отключает движение и не мешает переключению и теме (1.1s)
+  ✓  31 [firefox] › tests/e2e/motion.spec.ts:173:1 › A04/E07: смена prefers-reduced-motion в открытой вкладке останавливает движение (1.2s)
+  ✓  32 [firefox] › tests/e2e/navigation.spec.ts:15:1 › E01: главная → загрузки → .deb → сумма → скачивание и отказ буфера обмена (2.0s)
+  ✓  33 [firefox] › tests/e2e/navigation.spec.ts:91:1 › E02: каждый формат → своя глава → нужная команда → возврат к своему якорю загрузок (3.1s)
+  ✓  34 [firefox] › tests/e2e/navigation.spec.ts:122:1 › E03: «Колонки» → USB без отладки → предупреждение о трафике → плеер (893ms)
+  ✓  35 [firefox] › tests/e2e/navigation.spec.ts:147:1 › E05: журнал → старая версия → соседняя версия → явная текущая загрузка (1.2s)
+  ✓  36 [firefox] › tests/e2e/navigation.spec.ts:178:1 › E08: неизвестный глубокий адрес даёт 404 со стилями и рабочей навигацией (1.0s)
+  ✓  37 [firefox] › tests/e2e/navigation.spec.ts:199:1 › Страница версии и архив содержат безопасно отрисованную разметку, даты UTC и соседние ссылки (546ms)
+  ✓  38 [firefox] › tests/e2e/production.spec.ts:8:1 › Главная соответствует единому снимку каталога (fixture, github или offline) (1.5s)
+  ✓  39 [firefox] › tests/e2e/production.spec.ts:76:1 › Архив и главы установки книги согласованы с каталогом и не выдают закрытые файлы (7.0s)
+  ✓  40 [firefox] › tests/e2e/search.spec.ts:17:1 › E04: поиск по книге загружает индекс только при открытии, находит «микрофон», переходит и переживает перезагрузку (1.9s)
+  ✓  41 [firefox] › tests/e2e/search.spec.ts:48:1 › Поиск: шесть запросов §10.6, регистр, ё, дефис, префикс, пустой запрос, Escape и возврат фокуса (7.0s)
+  ✓  42 [firefox] › tests/e2e/search.spec.ts:92:1 › Поиск: ошибка загрузки индекса не молчит и предлагает оглавление (1.0s)
+(node:363819) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  43 [webkit] › tests/e2e/accessibility.spec.ts:29:1 › Клавиатура: пропуск к содержимому, радиогруппа, FAQ, мобильное меню и фокус (2.0s)
+  ✓  44 [webkit] › tests/e2e/accessibility.spec.ts:67:1 › Темы: переключение, сохранение, контраст и локальные знаки в обеих темах (3.0s)
+  ✓  45 [webkit] › tests/e2e/accessibility.spec.ts:140:1 › Адаптивность: 320–1920 px, первый экран 390×844 и 1366×768, длинное имя файла и сумма (13.4s)
+  ✓  46 [webkit] › tests/e2e/accessibility.spec.ts:197:1 › E06: без JavaScript работают главная, переключение направления, загрузки, история, книга и глубокая глава (1.5s)
+[budget] {
+  jsGzip: 1609,
+  cssGzip: 7622,
+  total: 52431,
+  assets: [
+    'brand/briskmic.svg',
+    'brand/briskmic-32.png',
+    'brand/briskmic-128.png',
+    '_astro/SiteLayout.CX0FQfWs.css',
+    'logos/arch.svg',
+    'logos/debian.svg',
+    'logos/ubuntu.svg',
+    'logos/fedora.png',
+    'logos/appimage.svg'
+  ]
+}
+  ✓  47 [webkit] › tests/e2e/accessibility.spec.ts:236:1 › E10 и бюджет: нет внешних запросов и API, сайт работает при заблокированной внешней сети (1.9s)
+  ✓  48 [webkit] › tests/e2e/accessibility.spec.ts:301:1 › Структура: один h1, осмысленные заголовки, lang=ru, без сторонних ресурсов (4.7s)
+  ✓  49 [webkit] › tests/e2e/motion.spec.ts:46:1 › A03/A04: два направления, тайминги импульса, конечный статичный кадр, быстрое переключение без звука и загрузок (4.8s)
+  ✓  50 [webkit] › tests/e2e/motion.spec.ts:132:1 › A04: уход за экран завершает сцену статичным кадром, возврат не перезапускает эффект (1.5s)
+  ✓  51 [webkit] › tests/e2e/motion.spec.ts:149:1 › A04/E07: prefers-reduced-motion сразу показывает конечный кадр, отключает движение и не мешает переключению и теме (1.3s)
+  ✓  52 [webkit] › tests/e2e/motion.spec.ts:173:1 › A04/E07: смена prefers-reduced-motion в открытой вкладке останавливает движение (969ms)
+  ✓  53 [webkit] › tests/e2e/navigation.spec.ts:15:1 › E01: главная → загрузки → .deb → сумма → скачивание и отказ буфера обмена (2.0s)
+  ✓  54 [webkit] › tests/e2e/navigation.spec.ts:91:1 › E02: каждый формат → своя глава → нужная команда → возврат к своему якорю загрузок (3.6s)
+  ✓  55 [webkit] › tests/e2e/navigation.spec.ts:122:1 › E03: «Колонки» → USB без отладки → предупреждение о трафике → плеер (1.3s)
+  ✓  56 [webkit] › tests/e2e/navigation.spec.ts:147:1 › E05: журнал → старая версия → соседняя версия → явная текущая загрузка (1.4s)
+  ✓  57 [webkit] › tests/e2e/navigation.spec.ts:178:1 › E08: неизвестный глубокий адрес даёт 404 со стилями и рабочей навигацией (1.1s)
+  ✓  58 [webkit] › tests/e2e/navigation.spec.ts:199:1 › Страница версии и архив содержат безопасно отрисованную разметку, даты UTC и соседние ссылки (610ms)
+  ✓  59 [webkit] › tests/e2e/production.spec.ts:8:1 › Главная соответствует единому снимку каталога (fixture, github или offline) (2.1s)
+  ✓  60 [webkit] › tests/e2e/production.spec.ts:76:1 › Архив и главы установки книги согласованы с каталогом и не выдают закрытые файлы (6.5s)
+  ✓  61 [webkit] › tests/e2e/search.spec.ts:17:1 › E04: поиск по книге загружает индекс только при открытии, находит «микрофон», переходит и переживает перезагрузку (2.0s)
+  ✓  62 [webkit] › tests/e2e/search.spec.ts:48:1 › Поиск: шесть запросов §10.6, регистр, ё, дефис, префикс, пустой запрос, Escape и возврат фокуса (6.6s)
+  ✓  63 [webkit] › tests/e2e/search.spec.ts:92:1 › Поиск: ошибка загрузки индекса не молчит и предлагает оглавление (1.1s)
+
+  63 passed (3.0m)

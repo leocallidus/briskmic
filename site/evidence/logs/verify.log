@@ -1,0 +1,3 @@
+npm notice run briskmic-site@1.0.0 verify
+npm notice run tsx scripts/verify.ts
+[verify] OK: файлов=79, HTML=35, глав=25, разделов поиска=160, sitemap=30

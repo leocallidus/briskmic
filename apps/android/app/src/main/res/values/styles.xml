@@ -1,0 +1,8 @@
+<resources>
+    <color name="icon_background">#020526</color>
+    <style name="Theme.Brisk" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/icon_background</item>
+        <item name="android:colorAccent">#3BFB9A</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

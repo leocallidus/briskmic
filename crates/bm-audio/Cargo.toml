@@ -1,0 +1,12 @@
+[package]
+name="bm-audio"
+version.workspace=true
+edition.workspace=true
+rust-version.workspace=true
+
+[dependencies]
+bm-domain.workspace=true
+bm-metrics.workspace=true
+crossbeam-queue.workspace=true
+bm-wire.workspace=true
+zeroize="1"

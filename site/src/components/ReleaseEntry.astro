@@ -1,0 +1,40 @@
+---
+import type { ReleaseNote } from '../lib/types'
+import { renderNote } from '../lib/markdown'
+import { formatDateRu, formatDateTimeAttr } from '../lib/presentation'
+
+interface Props {
+  note: ReleaseNote
+  currentId: number | null
+  base: string
+}
+
+const { note, currentId, base } = Astro.props
+const rendered = renderNote(note.body, { relativeBase: base })
+const isCurrent = note.id === currentId
+const versionHref = `${base}changelog/v${note.version}/`
+---
+
+<article class="release-entry">
+  <div class="release-entry-side">
+    <a class="version-link" href={versionHref}>{note.version}</a>
+    <time datetime={formatDateTimeAttr(note.publishedAt)}>{formatDateRu(note.publishedAt)}</time>
+    {isCurrent && <span class="badge-current">Текущая версия</span>}
+  </div>
+  <div class="release-entry-body">
+    <h2><a href={versionHref}>{note.title || `briskmic ${note.version}`}</a></h2>
+    {rendered.previewItems.length > 0 ? (
+      <ul class="release-preview">
+        {rendered.previewItems.map((item) => (
+          <li>{item.text}</li>
+        ))}
+      </ul>
+    ) : (
+      <p class="release-empty-note" style="margin-bottom: 10px;">Автор пока не добавил описание выпуска.</p>
+    )}
+    <div class="release-entry-actions">
+      <a class="text-link" href={versionHref}>Подробнее о версии {note.version} <span aria-hidden="true">→</span></a>
+      <a href={note.htmlUrl} rel="noopener noreferrer">Оригинал на GitHub</a>
+    </div>
+  </div>
+</article>

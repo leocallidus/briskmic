@@ -1,0 +1,181 @@
+---
+interface Props {
+  mode: 'mic' | 'spk'
+}
+const { mode } = Astro.props
+const isMic = mode === 'mic'
+const label = isMic
+  ? 'Схема: телефон Android передаёт звук на компьютер Linux; выбран вход briskmic Microphone'
+  : 'Схема: компьютер Linux передаёт звук на телефон Android; выбран выход briskmic Speakers'
+const path = isMic
+  ? 'M 208 238 C 262 376, 356 376, 392 238'
+  : 'M 392 238 C 356 376, 262 376, 208 238'
+---
+
+<svg
+  class={`scene scene--${mode}`}
+  viewBox="0 0 640 420"
+  role="img"
+  aria-label={label}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <radialGradient id={`halo-${mode}`} cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="var(--scene-color)" stop-opacity="0.13"></stop>
+      <stop offset="100%" stop-color="var(--scene-color)" stop-opacity="0"></stop>
+    </radialGradient>
+    <marker
+      id={`arrow-${mode}`}
+      viewBox="0 0 10 10"
+      refX="8"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path class="arrow-head" d="M 0 1 L 9 5 L 0 9 Z"></path>
+    </marker>
+    <clipPath id={`phone-clip-${mode}`}>
+      <rect x="62" y="44" width="136" height="312" rx="24"></rect>
+    </clipPath>
+    <clipPath id={`pc-clip-${mode}`}>
+      <rect x="402" y="80" width="200" height="160" rx="8"></rect>
+    </clipPath>
+  </defs>
+
+  <ellipse cx="330" cy="212" rx="255" ry="168" fill={`url(#halo-${mode})`}></ellipse>
+
+  <g class="device phone">
+    <rect class="device-body" x="52" y="30" width="156" height="338" rx="32"></rect>
+    <rect class="screen" x="62" y="44" width="136" height="312" rx="24"></rect>
+    <rect x="108" y="52" width="44" height="7" rx="3.5" fill="#223043"></rect>
+
+    <g clip-path={`url(#phone-clip-${mode})`}>
+      <rect x="74" y="72" width="24" height="24" rx="7" fill="#020526"></rect>
+      <path d="M81 86v-6M88 89v-9M95 86v-4" stroke="#3bfb9a" stroke-width="2" stroke-linecap="round" fill="none"></path>
+      <rect class="ui-line" x="106" y="76" width="48" height="7" rx="3.5"></rect>
+      <rect x="106" y="87" width="30" height="5" rx="2.5" fill={isMic ? '#3bfb9a' : '#86bdff'} opacity="0.85"></rect>
+
+      <rect class="ui-panel" x="74" y="110" width="112" height="24" rx="12"></rect>
+      <circle cx="88" cy="122" r="4" fill={isMic ? '#3bfb9a' : '#86bdff'}></circle>
+      <rect class="ui-line" x="99" y="119" width="72" height="5" rx="2.5" opacity="0.68"></rect>
+
+      {isMic ? (
+        <g class="phone-mic">
+          <rect class="mic-body" x="112" y="150" width="36" height="58" rx="18"></rect>
+          <path class="mic-line" d="M120 162h20M120 170h20M120 178h20M120 186h20"></path>
+          <path class="mic-line" d="M130 210v10M114 222h32"></path>
+          <g>
+            <rect class="meter-bar" x="84" y="248" width="7" height="18" rx="3.5" opacity="0.5"></rect>
+            <rect class="meter-bar" x="96" y="236" width="7" height="30" rx="3.5" opacity="0.7"></rect>
+            <rect class="meter-bar" x="108" y="226" width="7" height="40" rx="3.5" opacity="0.9"></rect>
+            <rect class="meter-bar" x="120" y="232" width="7" height="34" rx="3.5" opacity="0.85"></rect>
+            <rect class="meter-bar" x="132" y="224" width="7" height="42" rx="3.5" opacity="0.95"></rect>
+            <rect class="meter-bar" x="144" y="238" width="7" height="28" rx="3.5" opacity="0.7"></rect>
+            <rect class="meter-bar" x="156" y="250" width="7" height="16" rx="3.5" opacity="0.45"></rect>
+          </g>
+        </g>
+      ) : (
+        <g class="phone-spk">
+          <circle cx="130" cy="188" r="42" fill="var(--scene-color)" opacity="0.1"></circle>
+          <path class="mic-line" d="M120 174l14 -10v48l-14 -10h-11v-28z"></path>
+          <path class="mic-line" d="M146 172a22 22 0 0 1 0 32M155 162a36 36 0 0 1 0 52"></path>
+          <g>
+            <rect class="meter-bar" x="84" y="252" width="7" height="14" rx="3.5" opacity="0.45"></rect>
+            <rect class="meter-bar" x="96" y="242" width="7" height="24" rx="3.5" opacity="0.65"></rect>
+            <rect class="meter-bar" x="108" y="232" width="7" height="34" rx="3.5" opacity="0.85"></rect>
+            <rect class="meter-bar" x="120" y="240" width="7" height="26" rx="3.5" opacity="0.7"></rect>
+            <rect class="meter-bar" x="132" y="230" width="7" height="36" rx="3.5" opacity="0.9"></rect>
+            <rect class="meter-bar" x="144" y="244" width="7" height="22" rx="3.5" opacity="0.6"></rect>
+            <rect class="meter-bar" x="156" y="254" width="7" height="12" rx="3.5" opacity="0.4"></rect>
+          </g>
+        </g>
+      )}
+
+      <rect x="74" y="310" width="112" height="32" rx="10" fill={isMic ? '#74e6c1' : '#86bdff'} opacity="0.92"></rect>
+      <rect x="98" y="324" width="64" height="5" rx="2.5" fill="#0b1624"></rect>
+    </g>
+
+    {isMic ? <rect class="source-glow is-on" x="48" y="26" width="164" height="346" rx="35"></rect> : <circle class="receiver-pulse" cx="208" cy="238" r="13"></circle>}
+  </g>
+
+  <g class="device pc">
+    <rect class="device-body" x="392" y="70" width="220" height="192" rx="16"></rect>
+    <rect class="screen" x="402" y="80" width="200" height="160" rx="8"></rect>
+
+    <g clip-path={`url(#pc-clip-${mode})`}>
+      <rect class="ui-panel" x="402" y="80" width="200" height="24"></rect>
+      <circle cx="414" cy="92" r="3" fill="#ff868d" opacity="0.75"></circle>
+      <circle cx="424" cy="92" r="3" fill="#ffb876" opacity="0.75"></circle>
+      <circle cx="434" cy="92" r="3" fill="#74e6c1" opacity="0.75"></circle>
+      <rect class="ui-line" x="452" y="89" width="46" height="6" rx="3" opacity="0.55"></rect>
+
+      {isMic ? (
+        <g class="pc-mic-ui">
+          <rect class="ui-panel" x="416" y="114" width="172" height="108" rx="10"></rect>
+          <rect class="ui-line" x="430" y="128" width="78" height="7" rx="3.5"></rect>
+          <rect x="430" y="141" width="48" height="5" rx="2.5" fill="var(--scene-color)" opacity="0.85"></rect>
+          <g>
+            <rect class="meter-bar" x="432" y="188" width="8" height="14" rx="4" opacity="0.45"></rect>
+            <rect class="meter-bar" x="445" y="180" width="8" height="22" rx="4" opacity="0.6"></rect>
+            <rect class="meter-bar" x="458" y="168" width="8" height="34" rx="4" opacity="0.8"></rect>
+            <rect class="meter-bar" x="471" y="158" width="8" height="44" rx="4" opacity="0.95"></rect>
+            <rect class="meter-bar" x="484" y="172" width="8" height="30" rx="4" opacity="0.8"></rect>
+            <rect class="meter-bar" x="497" y="182" width="8" height="20" rx="4" opacity="0.65"></rect>
+            <rect class="meter-bar" x="510" y="176" width="8" height="26" rx="4" opacity="0.75"></rect>
+            <rect class="meter-bar" x="523" y="186" width="8" height="16" rx="4" opacity="0.55"></rect>
+            <rect class="meter-bar" x="536" y="192" width="8" height="10" rx="4" opacity="0.4"></rect>
+          </g>
+          <rect class="ui-panel" x="554" y="124" width="24" height="84" rx="8"></rect>
+          <rect x="563" y="134" width="6" height="64" rx="3" fill="var(--scene-color)" opacity="0.5"></rect>
+        </g>
+      ) : (
+        <g class="pc-spk-ui">
+          <rect class="ui-panel" x="416" y="114" width="172" height="35" rx="9"></rect>
+          <circle cx="434" cy="131.5" r="10" fill="#172c47" stroke="#86bdff" stroke-width="1.5"></circle>
+          <path d="M431 126l8 5.5l-8 5.5z" fill="#86bdff"></path>
+          <rect class="ui-line" x="452" y="122" width="66" height="6" rx="3" opacity="0.75"></rect>
+          <rect x="452" y="135" width="112" height="4" rx="2" fill="#243a55"></rect>
+          <rect class="track-fill" x="452" y="135" width="62" height="4" rx="2"></rect>
+
+          <rect class="ui-panel" x="416" y="156" width="172" height="35" rx="9"></rect>
+          <circle cx="434" cy="173.5" r="10" fill="#172c47" stroke="#5d7da5" stroke-width="1.5"></circle>
+          <path d="M431 168l8 5.5l-8 5.5z" fill="#86bdff" opacity="0.6"></path>
+          <rect class="ui-line" x="452" y="164" width="52" height="6" rx="3" opacity="0.55"></rect>
+          <rect x="452" y="177" width="112" height="4" rx="2" fill="#243a55"></rect>
+          <rect class="track-fill" x="452" y="177" width="34" height="4" rx="2" opacity="0.55"></rect>
+
+          <rect x="416" y="200" width="118" height="22" rx="11" fill="#16283f" stroke="#2f4a6b"></rect>
+          <circle cx="431" cy="211" r="4" fill="#86bdff"></circle>
+          <rect class="ui-line" x="442" y="208" width="76" height="5" rx="2.5" opacity="0.7"></rect>
+          <rect x="544" y="201" width="10" height="20" rx="5" fill="#243a55"></rect>
+          <rect x="558" y="205" width="10" height="16" rx="5" fill="#86bdff" opacity="0.7"></rect>
+        </g>
+      )}
+    </g>
+
+    <path d="M 470 262 L 462 300 H 542 L 534 262 Z" fill="#172331" stroke="#334454" stroke-width="1.5"></path>
+    <rect x="446" y="298" width="112" height="9" rx="4.5" fill="#2a3949"></rect>
+    {isMic ? <circle class="receiver-pulse" cx="392" cy="238" r="13"></circle> : <rect class="source-glow is-on" x="388" y="66" width="228" height="200" rx="19"></rect>}
+  </g>
+
+  <g class="route">
+    <path class="route-line" d={path} marker-end={`url(#arrow-${mode})`}></path>
+    <circle cx="208" cy="238" r="5" fill="#101a26" stroke="var(--scene-color)" stroke-width="2"></circle>
+    <circle cx="392" cy="238" r="5" fill="#101a26" stroke="var(--scene-color)" stroke-width="2"></circle>
+  </g>
+
+  <g class="envelope" aria-hidden="true">
+    <rect x="-18" y="-8" width="3" height="8" rx="1.5"></rect>
+    <rect x="-12" y="-17" width="3" height="17" rx="1.5"></rect>
+    <rect x="-6" y="-26" width="3" height="26" rx="1.5"></rect>
+    <rect x="0" y="-22" width="3" height="22" rx="1.5"></rect>
+    <rect x="6" y="-14" width="3" height="14" rx="1.5"></rect>
+    <rect x="12" y="-7" width="3" height="7" rx="1.5"></rect>
+  </g>
+
+  <g class="impulse" aria-hidden="true">
+    <circle class="impulse-halo" r="13"></circle>
+    <circle class="impulse-core" r="5.5"></circle>
+  </g>
+</svg>

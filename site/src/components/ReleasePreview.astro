@@ -1,0 +1,70 @@
+---
+import { currentRelease } from '../lib/catalog'
+import { renderNote } from '../lib/markdown'
+import { formatDateRu, formatDateTimeAttr } from '../lib/presentation'
+import { getSiteData } from '../lib/site-data'
+
+const { catalog, meta } = getSiteData()
+const current = currentRelease(catalog)
+const rendered = current ? renderNote(current.body, { relativeBase: meta.base }) : null
+const items = rendered?.previewItems ?? []
+---
+
+<section class="section" id="changes" aria-labelledby="changes-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="changes-title">Что изменилось</h2>
+      <p class="section-lead">Кратко о текущем выпуске. Полное описание и прошлые версии — в журнале изменений.</p>
+    </div>
+
+    {current && rendered ? (
+      <div class="changes-panel">
+        <div class="version-block">
+          <p class="version-number">Версия {current.version}</p>
+          <p class="version-date">
+            <time datetime={formatDateTimeAttr(current.publishedAt)}>{formatDateRu(current.publishedAt)}</time>
+          </p>
+          {current.title && current.title !== current.tag && <p class="release-title">{current.title}</p>}
+          <div class="version-links">
+            <a class="text-link" href={`${meta.base}changelog/v${current.version}/`}>
+              Подробнее о версии <span aria-hidden="true">→</span>
+            </a>
+            <a class="text-link" href={`${meta.base}changelog/`}>
+              Все изменения <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          {items.length > 0 ? (
+            <ul class="change-list">
+              {items.map((item) => (
+                <li class="change-item">
+                  {item.prioritized && <span class="priority-badge">Перед обновлением</span>}
+                  <span>{item.text}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="release-empty-note">Автор пока не добавил описание выпуска.</p>
+          )}
+          <a class="text-link change-more" href={`${meta.base}changelog/v${current.version}/`}>
+            Открыть описание версии {current.version} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    ) : (
+      <div class="empty-state">
+        <h2>Публичных выпусков пока нет</h2>
+        <p>
+          История появится здесь после первого стабильного выпуска. Пока можно прочитать требования и руководство
+          пользователя.
+        </p>
+        <div class="version-links">
+          <a class="text-link" href={`${meta.base}docs/`}>Открыть руководство <span aria-hidden="true">→</span></a>
+          <a class="text-link" href={`${meta.base}changelog/`}>Журнал изменений <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    )}
+  </div>
+</section>

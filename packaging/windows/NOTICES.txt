@@ -1,0 +1,16 @@
+briskmic 0.1.0 — NOTICES
+
+Desktop client: Rust (MIT/Apache-2.0), egui/eframe 0.38 (MIT/Apache-2.0),
+windows-rs 0.62 (MIT/Apache-2.0), mdns-sd 0.23 (MIT/Apache-2.0),
+if-addrs 0.15 (MIT), tokio/quinn/rustls/ring/pakery/minicbor (лицензии
+MIT/Apache-2.0/ISC/BSD-3-Clause согласно Cargo.lock и метаданным crates).
+
+Android client: Kotlin/Compose/Material 3 (Apache-2.0), общий Rust-модуль
+briskmic (MIT/Apache-2.0).
+
+Brand mark: утверждённый знак № 02 «Петля b» из docs/logos/02-loop.png;
+производные иконки сгенерированы packaging/brand/make_icons.py.
+
+Системный аудиокомпонент Windows в этот локальный пакет не входит.
+Сторонние виртуальные аудиодрайверы (AudioRelay, WO Mic, VB-Cable, Steam
+Streaming) не поставляются, не переименовываются и не используются.

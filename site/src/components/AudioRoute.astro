@@ -1,0 +1,28 @@
+---
+import RouteScene from './RouteScene.astro'
+---
+
+<fieldset class="direction" id="sound-demo">
+  <legend>Направление звука</legend>
+  <input class="radio-input" type="radio" name="direction" id="mode-mic" value="mic" checked />
+  <label class="radio-label" for="mode-mic">Микрофон</label>
+  <input class="radio-input" type="radio" name="direction" id="mode-spk" value="spk" />
+  <label class="radio-label" for="mode-spk">Колонки</label>
+
+  <figure class="scene-figure" data-run="pending">
+    <div class="scene-labels" aria-hidden="true">
+      <span>Android</span>
+      <span>ПК · Linux</span>
+    </div>
+    <div class="scene-stage">
+      <RouteScene mode="mic" />
+      <RouteScene mode="spk" />
+    </div>
+    <figcaption class="scene-caption scene-caption--mic">
+      Звук идёт с телефона на ПК. В программе звонка выберите вход <code>briskmic Microphone</code>.
+    </figcaption>
+    <figcaption class="scene-caption scene-caption--spk">
+      Звук идёт с ПК на телефон. В плеере выберите выход <code>briskmic Speakers</code>.
+    </figcaption>
+  </figure>
+</fieldset>
